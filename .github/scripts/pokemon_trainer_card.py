@@ -13,6 +13,7 @@ Usage:
 """
 
 import argparse
+import base64
 import json
 import os
 import sys
@@ -24,7 +25,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 API_URL = "https://api.github.com/graphql"
 
-# Snapshot from the profile screenshot (2026-12) — demo/offline use only.
+# Snapshot from the profile screenshot (2026-12) - demo/offline use only.
 DEMO_STATS = {
     "commits": 3600,
     "prs": 279,
@@ -38,6 +39,16 @@ RANK_BANDS = [
     (20000, "S+"), (13000, "S"), (9000, "A+"), (6500, "A"),
     (4500, "A-"), (2500, "B+"), (1500, "B"), (500, "B-"),
 ]
+
+
+def load_font_css() -> str:
+    fonts_dir = Path(__file__).resolve().parents[2] / "assets" / "fonts"
+    faces = []
+    for family, fname in [("Press Start 2P", "press-start-2p-subset.woff2"), ("VT323", "vt323-subset.woff2")]:
+        path = fonts_dir / fname
+        if path.exists():
+            faces.append(f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{base64.b64encode(path.read_bytes()).decode()}) format('woff2');}}")
+    return "".join(faces)
 
 
 def fmt(n: int) -> str:
@@ -147,7 +158,7 @@ def pokeball(cx: float, cy: float, r: float, dark: bool) -> str:
     )
 
 
-def render_svg(stats: dict, dark: bool = False) -> str:
+def render_svg(stats: dict, dark: bool = False, font_css: str = "") -> str:
     width, height = 1100, 430
     if dark:
         bg, panel, main_bg = "#14102e", "#1d2f7a", "#16255e"
@@ -164,7 +175,7 @@ def render_svg(stats: dict, dark: bool = False) -> str:
         ("ISSUES RESOLVED", stats["issues"], 100, "#ff8a3d" if dark else "#bc4c00", "all-time issues opened"),
         ("CONTRIBUTED TO", stats["contributed"], 25, "#c792ff" if dark else "#8250df", "repos contributed to, last year"),
         ("STARS EARNED", stats["stars"], 10, "#ffcb05" if dark else "#bf8700",
-         "shiny — just the one" if stats["stars"] == 1 else "stars across own repos"),
+         "shiny - just the one" if stats["stars"] == 1 else "stars across own repos"),
     ]
     activity = stats["commits"] + stats["prs"] + stats["issues"]
     rank = rank_for(activity)
@@ -173,14 +184,14 @@ def render_svg(stats: dict, dark: bool = False) -> str:
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        "<title id=\"title\">Vedant Mahajan — Trainer Card (in-house GitHub stats)</title>",
+        "<title id=\"title\">Vedant Mahajan - Trainer Card (in-house GitHub stats)</title>",
         f'<desc id="desc">Commits {fmt(stats["commits"])}, pull requests {stats["prs"]}, '
         f'issues {stats["issues"]}, contributed to {stats["contributed"]} repositories, '
         f'stars {stats["stars"]}. Generated in-house; refreshed every 12 hours.</desc>',
-        "<style>"
+        "<style>" + font_css +
         "text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}"
         ".row .tip{opacity:0;transition:opacity .15s ease-in-out;}"
-        ".row:hover .tip,.row:focus .tip{opacity:1;}"
+        ".pix{font-family:'Press Start 2P',monospace;}.vt{font-family:'VT323',monospace;}.row:hover .tip,.row:focus .tip{opacity:1;}"
         ".row .tip{pointer-events:none;}"
         ".row{outline:none;}"
         "</style>",
@@ -198,7 +209,7 @@ def render_svg(stats: dict, dark: bool = False) -> str:
         "</circle>"
         f'<circle cx="170" cy="112" r="54" fill="{main_bg}" stroke="{border}" stroke-width="3"/>'
         f'<text x="170" y="104" font-size="13" letter-spacing="3" fill="{muted}" text-anchor="middle">RANK</text>'
-        f'<text x="170" y="138" font-size="34" font-weight="800" fill="{text}" text-anchor="middle">{xml_escape(rank)}</text>'
+        f'<text x="170" y="138" class="pix" font-size="29" fill="{text}" text-anchor="middle">{xml_escape(rank)}</text>'
     )
     # Left panel identity block.
     parts.append(
@@ -222,7 +233,7 @@ def render_svg(stats: dict, dark: bool = False) -> str:
 
     # Stat rows with fill-on-load bars and hover tips.
     parts.append(
-        f'<text x="{bar_x}" y="52" font-size="15" font-weight="800" letter-spacing="2" fill="{accent}">BASE STATS — TRAINER CARD</text>'
+        f'<text x="{bar_x}" y="52" class="pix" font-size="14" fill="{accent}">BASE STATS - TRAINER CARD</text>'
         f'<text x="{width - 44}" y="52" font-size="12" fill="{muted}" text-anchor="end">in-house · actions cron</text>'
     )
     for i, (label, value, cap, colour, tip) in enumerate(rows):
@@ -230,10 +241,10 @@ def render_svg(stats: dict, dark: bool = False) -> str:
         fill_w = round(min(100.0, value / cap * 100) * bar_w / 100, 1)
         display = fmt(value) + (" ★" if label.startswith("STARS") else "")
         parts.append(
-            f'<g class="row" tabindex="0" aria-label="{xml_escape(label)}: {value} — {xml_escape(tip)}">'
+            f'<g class="row" tabindex="0" aria-label="{xml_escape(label)}: {value} - {xml_escape(tip)}">'
             f"<title>{xml_escape(label)}: {xml_escape(display)} ({xml_escape(tip)})</title>"
             f'<text x="{bar_x}" y="{y}" font-size="14" fill="{text}">{xml_escape(label)}</text>'
-            f'<text x="{bar_x + bar_w}" y="{y}" font-size="15" font-weight="800" fill="{accent}" text-anchor="end">{xml_escape(display)}</text>'
+            f'<text x="{bar_x + bar_w}" y="{y}" class="vt" font-size="23" fill="{accent}" text-anchor="end">{xml_escape(display)}</text>'
             f'<rect x="{bar_x}" y="{y + 10}" width="{bar_w}" height="16" rx="8" fill="{track}" stroke="{border}" stroke-width="2"/>'
             f'<rect x="{bar_x + 2}" y="{y + 12}" width="{fill_w}" height="12" rx="6" fill="{colour}">'
             f'<animate attributeName="width" from="0" to="{fill_w}" dur="1.4s" begin="{0.25 + i * 0.25:.2f}s" fill="freeze"/>'
@@ -276,8 +287,8 @@ def main() -> int:
 
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "trainer-card.svg").write_text(render_svg(stats, dark=False), encoding="utf-8")
-    (out / "trainer-card-dark.svg").write_text(render_svg(stats, dark=True), encoding="utf-8")
+    (out / "trainer-card.svg").write_text(render_svg(stats, dark=False, font_css=load_font_css()), encoding="utf-8")
+    (out / "trainer-card-dark.svg").write_text(render_svg(stats, dark=True, font_css=load_font_css()), encoding="utf-8")
     print("stats:", stats)
     print(f"rank: {rank_for(stats['commits'] + stats['prs'] + stats['issues'])}")
     print(f"Wrote trainer-card SVGs to {out}")

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero-banner.svg" alt="Vedant Mahajan — Trainer Card: backend systems, distributed systems, queues, caches, logs, cloud infrastructure, AI agents" width="100%" />
+<img src="assets/hero-scene.svg" alt="Vedant817 trainer scene — the party (Bulbasaur data, Charmander deploy, Squirtle queues, Pikachu cache, Gengar observability, Eevee agents) walks Route 817 under a moving sky" width="100%" />
 
 <p><strong>Backend Systems · Distributed Systems · Cloud Infrastructure · AI Agents</strong></p>
 
@@ -14,38 +14,17 @@ with boring reliability, observable failure modes, and architecture another engi
 
 </div>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/1.gif" alt="Animated Bulbasaur — data and Postgres" width="100" />
-  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/4.gif" alt="Animated Charmander — deploys and CI/CD" width="100" />
-  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/7.gif" alt="Animated Squirtle — queues and Kafka" width="100" />
-  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/25.gif" alt="Animated Pikachu — caches and Redis" width="100" />
-  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/94.gif" alt="Animated Gengar — observability, logs and traces" width="100" />
-  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/133.gif" alt="Animated Eevee — AI agents, evolves to any workflow" width="100" />
-</p>
-
-<p align="center"><code>party: bulbasaur=data · charmander=deploy · squirtle=queues · pikachu=cache · gengar=observe · eevee=agents(evolves)</code></p>
-
-<img src="assets/route-divider.svg" alt="Route 817 divider — a pokeball rolls from here to production" width="100%" />
-
 ## `pokedex_entry_0817`
+
+<img src="assets/dex-screen.svg" alt="Pokédex entry 0817 — Vedant Mahajan, backend engineer. Habitat: production logs, queues and deploys. Abilities: idempotency, retry-with-budget, graceful degradation. Hidden ability: observability." width="100%" />
 
 <div align="center">
 
-<img src="bunny_cropped.png" alt="Pixel art bunny mascot — the trainer avatar" width="250" />
+<img src="bunny_cropped.png" alt="Pixel art bunny mascot — the trainer avatar" width="190" />
 
-<p><code>trainer avatar: the bunny (day-one mascot, not evolving)</code><br/>
-<sub><code>mode: curious systems gremlin · logs before vibes · retries with budgets · ship, observe, tighten</code></sub></p>
+<p><code>trainer avatar: the bunny (day-one mascot, not evolving) · mode: curious systems gremlin · logs before vibes · retries with budgets · ship, observe, tighten</code></p>
 
 </div>
-
-| Dex field | Entry |
-| --- | --- |
-| **Species** | Backend Engineer — Systems sub-type |
-| **Category** | Distributed systems Pokémon |
-| **Habitat** | Production logs, queues and deploys, around 2:00am |
-| **Abilities** | Idempotency · Retry-with-budget · Graceful degradation |
-| **Hidden ability** | Observability — sees the invisible failure |
-| **Dex note** | I compile messy product ideas into APIs, workers, queues and deployable systems — boring reliability, observable failure modes, architecture another engineer can debug. |
 
 ## `whoami --engineering`
 
@@ -59,15 +38,7 @@ mental model: product flow -> API contract -> data model -> failure modes -> obs
 
 ## `evolution_of_a_request`
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/172.png" alt="Pichu — the idea" width="150" />
-  →
-  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu — the API contract" width="150" />
-  →
-  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png" alt="Raichu — the distributed system" width="150" />
-</p>
-
-<p align="center"><code>pichu=idea → pikachu=api contract → raichu=distributed system</code></p>
+<img src="assets/evolution-scene.svg" alt="Evolution of a request: Pichu the idea evolves into Pikachu the API contract, then Raichu the distributed system" width="100%" />
 
 ```text
 request -> auth -> validate -> queue/cache -> db -> emit event -> trace/log/metric
@@ -82,6 +53,8 @@ request -> auth -> validate -> queue/cache -> db -> emit event -> trace/log/metr
 | Deployments | health checks, rollbacks, config, secrets, observability |
 
 ## `route_817`
+
+<img src="assets/route-map.svg" alt="Route 817 map — four stops: services, distributed, runtime, agents. The party walks the route." width="100%" />
 
 - `[stop 1 · services]` Designing production-oriented backends with explicit contracts and boringly reliable APIs.
 - `[stop 2 · distributed]` Studying retries, idempotency, queues, caching, consistency, and the failure modes between them.
@@ -102,9 +75,9 @@ build → observe → break → debug → improve → automate
 
 ## `gym_badges_toolchain.lock`
 
-| <img src="assets/type-icons/electric.svg" width="26" alt="Electric type icon" /> **Backend** | <img src="assets/type-icons/water.svg" width="26" alt="Water type icon" /> **Data + Messaging** | <img src="assets/type-icons/steel.svg" width="26" alt="Steel type icon" /> <img src="assets/type-icons/fire.svg" width="26" alt="Fire type icon" /> **Infra + Cloud** |
-| --- | --- | --- |
-| Java · Spring Boot · Node.js · TypeScript · Python · FastAPI · Express.js · REST APIs | PostgreSQL · MySQL · Redis · Kafka · RabbitMQ · MongoDB · database design | Docker · Kubernetes · Nginx · GitHub Actions · AWS · Vercel · Linux |
+<img src="assets/badges-scene.svg" alt="Gym badges — Backend: Java, Spring Boot, Node, TypeScript, Python, FastAPI. Data: PostgreSQL, Redis, Kafka, MySQL, MongoDB, RabbitMQ. Infra: Docker, Kubernetes, Linux, AWS, Nginx, GitHub Actions." width="100%" />
+
+<p align="center"><code>java · spring boot · node/ts · python · postgres · redis · kafka · docker · kubernetes · aws · linux</code></p>
 
 **Engineering interests:** distributed systems · system design · observability · reliability engineering · event-driven architecture · AI agents · developer experience
 
@@ -143,7 +116,7 @@ currently poking at: outbox pattern, backpressure, dead-letter queues, cache sta
 
 <p align="center"><code>weekly EXP gain · hover any week for exact counts</code></p>
 
-<img src="assets/route-divider.svg" alt="Route 817 divider — pokeball rolling back toward production" width="100%" />
+<img src="assets/route-divider.svg" alt="Route 817 divider — a pokeball rolls from here to production" width="100%" />
 
 ## `open_battle_handshake`
 
@@ -157,6 +130,6 @@ currently poking at: outbox pattern, backpressure, dead-letter queues, cache sta
 reliability = good defaults + observability + graceful failure
 ```
 
-<sub>fan-made profile theme · sprites via PokeAPI/sprites · type icons vendored under MIT (partywhale/pokemon-type-icons — see assets/type-icons/LICENSE-partywhale.txt) · not affiliated with Nintendo or The Pokémon Company</sub>
+<sub>fan-made profile theme · sprites via PokeAPI/sprites · type rendered in Press Start 2P &amp; VT323 (OFL — assets/fonts/) · scenes built by .github/scripts/build_pokemon_scenes.py · not affiliated with Nintendo or The Pokémon Company</sub>
 
 </div>

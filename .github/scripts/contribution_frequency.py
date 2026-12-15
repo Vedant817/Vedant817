@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import base64
 import json
 import math
 import os
@@ -234,12 +235,20 @@ def _fmt(n) -> str:
     return f"{int(n):,}"
 
 
+def load_font_css() -> str:
+    path = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "press-start-2p-subset.woff2"
+    if not path.exists():
+        return ""
+    return f"@font-face{{font-family:'Press Start 2P';src:url(data:font/woff2;base64,{base64.b64encode(path.read_bytes()).decode()}) format('woff2');}}"
+
+
 def render_svg(
     user: str,
     contributions: list[int],
     week_starts: list[date] | None = None,
     daily: list[tuple[date, int]] | None = None,
     dark: bool = False,
+    font_css: str = "",
 ) -> str:
     """Smooth productivity curve with a crisp dot on every spike.
 
@@ -333,9 +342,10 @@ def render_svg(
         "</defs>"
     )
     parts.append(
-        "<style>"
+        "<style>" + font_css +
         "text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}"
         ".mono{font-family:ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,monospace;}"
+        ".pix{font-family:'Press Start 2P',monospace;}"
         ".pt .tip,.pt .guide,.pt .focus{opacity:0;transition:opacity .15s ease-in-out;}"
         ".pt:hover .tip,.pt:focus .tip,.pt:hover .guide,.pt:focus .guide,"
         ".pt:hover .focus,.pt:focus .focus{opacity:1;}"
@@ -351,7 +361,7 @@ def render_svg(
 
     # ---- Header: title + productivity KPIs (the recruiter-facing story) ----
     parts.append(
-        f'<text x="{left}" y="32" font-size="15" font-weight="700" fill="{text}" class="mono">'
+        f'<text x="{left}" y="32" font-size="13" fill="{text}" class="pix">'
         "$ commit_stream --trailing 52w</text>"
     )
     parts.append(
@@ -554,10 +564,10 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
 
     (out / "contribution-frequency.svg").write_text(
-        render_svg(user, contributions, week_starts, daily, dark=False), encoding="utf-8"
+        render_svg(user, contributions, week_starts, daily, dark=False, font_css=load_font_css()), encoding="utf-8"
     )
     (out / "contribution-frequency-dark.svg").write_text(
-        render_svg(user, contributions, week_starts, daily, dark=True), encoding="utf-8"
+        render_svg(user, contributions, week_starts, daily, dark=True, font_css=load_font_css()), encoding="utf-8"
     )
 
     print(f"Generated {len(contributions)} weekly points from live GitHub data")
