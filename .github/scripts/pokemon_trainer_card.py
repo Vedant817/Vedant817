@@ -23,7 +23,6 @@ from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
 API_URL = "https://api.github.com/graphql"
-ALL_TIME_FROM = "2015-01-01T00:00:00Z"
 
 # Snapshot from the profile screenshot (2026-12) — demo/offline use only.
 DEMO_STATS = {
@@ -102,38 +101,38 @@ def fetch_stars(token: str, user: str) -> int:
 
 
 def fetch_stats(token: str, user: str) -> dict:
+    # contributionsCollection rejects spans over 1 year, so all-time totals
+    # are summed per calendar year (2015..now) in a single aliased query.
     today = date.today()
-    to_now = today.isoformat() + "T00:00:00Z"
-    from_year = (today - timedelta(days=365)).isoformat() + "T00:00:00Z"
-    query = """
-    query($login: String!, $fromAll: DateTime!, $toAll: DateTime!, $fromYear: DateTime!) {
-      user(login: $login) {
-        allTime: contributionsCollection(from: $fromAll, to: $toAll) {
-          totalCommitContributions
-          totalPullRequestContributions
-          totalIssueContributions
-        }
-        lastYear: contributionsCollection(from: $fromYear, to: $toAll) {
-          repositoryContributions { totalCount }
-        }
-      }
-    }
-    """
-    data = graphql(
-        token, query,
-        {"login": user, "fromAll": ALL_TIME_FROM, "toAll": to_now, "fromYear": from_year},
+    fields = []
+    for year in range(2015, today.year + 1):
+        start = f"{year}-01-01T00:00:00Z"
+        end = f"{today.isoformat()}T23:59:59Z" if year == today.year else f"{year}-12-31T23:59:59Z"
+        fields.append(
+            f"y{year}: contributionsCollection(from: \"{start}\", to: \"{end}\") {{"
+            " totalCommitContributions totalPullRequestContributions totalIssueContributions }"
+        )
+    from_year = (today - timedelta(days=364)).isoformat() + "T00:00:00Z"
+    fields.append(
+        f'lastYear: contributionsCollection(from: "{from_year}", to: "{today.isoformat()}T23:59:59Z")'
+        " { repositoryContributions { totalCount } }"
     )
+    query = "query($login: String!) { user(login: $login) { " + " ".join(fields) + " } }"
+    data = graphql(token, query, {"login": user})
     user_data = data.get("user")
     if not user_data:
         raise RuntimeError(f"GitHub user {user!r} was not found.")
-    all_time = user_data["allTime"]
-    return {
-        "commits": int(all_time["totalCommitContributions"]),
-        "prs": int(all_time["totalPullRequestContributions"]),
-        "issues": int(all_time["totalIssueContributions"]),
-        "contributed": int(user_data["lastYear"]["repositoryContributions"]["totalCount"]),
-        "stars": fetch_stars(token, user),
-    }
+    totals = {"commits": 0, "prs": 0, "issues": 0}
+    for year in range(2015, today.year + 1):
+        window = user_data.get(f"y{year}")
+        if not window:
+            continue
+        totals["commits"] += int(window["totalCommitContributions"])
+        totals["prs"] += int(window["totalPullRequestContributions"])
+        totals["issues"] += int(window["totalIssueContributions"])
+    totals["contributed"] = int(user_data["lastYear"]["repositoryContributions"]["totalCount"])
+    totals["stars"] = fetch_stars(token, user)
+    return totals
 
 
 def pokeball(cx: float, cy: float, r: float, dark: bool) -> str:
