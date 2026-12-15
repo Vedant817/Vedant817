@@ -1,4 +1,4 @@
-name: Generate Contribution Frequency
+name: Generate Profile SVGs (contribution graph + trainer card)
 
 on:
   schedule:
@@ -25,6 +25,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python .github/scripts/contribution_frequency.py
+
+      - name: Generate Pokemon trainer card (in-house GitHub stats)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: python .github/scripts/pokemon_trainer_card.py
 
       - name: Publish generated SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0

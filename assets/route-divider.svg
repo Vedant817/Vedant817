@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="64" viewBox="0 0 1100 64" role="img" aria-label="A pokeball rolling along Route 817">
+  <path d="M 24 40 H 1076" fill="none" stroke="#e8d8a8" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 24 40 H 1076" fill="none" stroke="#10233f" stroke-width="2.5" stroke-dasharray="14 12" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="0" to="-52" dur="1s" repeatCount="indefinite"/>
+  </path>
+  <g>
+    <animateMotion dur="11s" repeatCount="indefinite" path="M 24 40 H 1076"/>
+    <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="#10233f" stroke-width="3"/>
+    <path d="M -15 0 A 15 15 0 0 1 15 0 Z" fill="#e3352b"/>
+    <rect x="-15" y="-2" width="30" height="4" fill="#10233f"/>
+    <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#10233f" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="2.2" fill="#10233f"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#8b949e">
+    <text x="24" y="16">ROUTE 817</text>
+    <text x="1076" y="16" text-anchor="end">→ PRODUCTION</text>
+  </g>
+</svg>
