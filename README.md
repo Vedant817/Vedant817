@@ -18,9 +18,7 @@
 <a href="https://leetcode.com/u/Vedant817/"><img src="assets/labels/leetcode.svg" width="113" alt="LeetCode" /></a>
 </p>
 
-<p align="center">
-<img src="assets/sprites/1.gif" alt="Animated Bulbasaur — data and Postgres" width="10%" /> <img src="assets/sprites/4.gif" alt="Animated Charmander — deploys and CI/CD" width="10%" /> <img src="assets/sprites/7.gif" alt="Animated Squirtle — queues and Kafka" width="10%" /> <img src="assets/sprites/25.gif" alt="Animated Pikachu — caches and Redis" width="10%" /> <img src="assets/sprites/94.gif" alt="Animated Gengar — observability, logs and traces" width="10%" /> <img src="assets/sprites/133.gif" alt="Animated Eevee — AI agents, evolves to any workflow" width="10%" />
-</p>
+<img src="assets/labels/trail.svg" width="500" alt="" />
 
 </div>
 
@@ -33,7 +31,7 @@
 | <img src="assets/labels/field.svg" width="115" alt="Dex field" /> | <img src="assets/labels/entry.svg" width="80" alt="Entry" /> |
 | --- | --- |
 | <img src="assets/labels/species.svg" width="116" alt="Species" /> | Backend engineer · Distributed systems |
-| <img src="assets/labels/habitat.svg" width="116" alt="Habitat" /> | Production logs at 2 a.m. |
+| <img src="assets/labels/habitat.svg" width="116" alt="Habitat" /> | Production logs |
 | <img src="assets/labels/abilities.svg" width="116" alt="Abilities" /> | Idempotency · Bounded retries |
 | <img src="assets/labels/hidden.svg" width="116" alt="Hidden ability" /> | Spotting the missing trace |
 
@@ -125,7 +123,7 @@ The write succeeded. The client timed out. **Is it safe to retry?**
 
 <p align="center">
   <br/>
-  <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;redirect=true"><img src="assets/labels/radio.svg" align="middle" width="390" alt="Pokégear Radio · FM 817" /><br/><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;cover_image=true&amp;theme=spotify-embed&amp;mode=dark&amp;show_offline=false&amp;interchange=false&amp;profanity=true&amp;hide_remaster=true" align="middle" width="390" alt="Open the current track in Spotify" /></a>
+  <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;redirect=true"><img src="assets/labels/radio.svg" align="middle" width="390" alt="Pokégear Radio · FM 817" /><br/><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;cover_image=false&amp;theme=natemoo-re&amp;bar_color=69e7c6&amp;bar_color_cover=false&amp;show_offline=false&amp;interchange=false&amp;profanity=true&amp;hide_remaster=true" align="middle" width="390" alt="Open the current track in Spotify" /></a>
 </p>
 
 <p align="center">

@@ -266,23 +266,30 @@ def banner(s):
 
 def report(s, compact=False):
     width, height = (400, 318) if compact else (800, 178)
-    body = f'<rect width="{width}" height="{height}" rx="12" fill="#202840"/>'
+    body = f"""<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="12" fill="#202840" stroke="#465477" stroke-width="2"/>
+    <path fill="#d63b4b" d="M1 13Q1 1 13 1H302L281 40H1Z"/>
+    <path fill="none" stroke="#ff7971" stroke-width="3" d="M12 4H297L279 38H3"/>
+    <circle cx="25" cy="21" r="15" fill="#147bb4" stroke="#fff5ce" stroke-width="3"/>
+    <circle cx="24" cy="19" r="10" fill="#49d9ff"/>
+    <circle cx="21" cy="16" r="4" fill="white"/>
+    <circle cx="246" cy="21" r="4" fill="#ffcd61"/>
+    <circle cx="260" cy="21" r="4" fill="#74e3b1"/>
+    <path d="M137 56V98M263 56V98M137 112V154M263 112V154" stroke="#41506f" stroke-width="2"/>"""
     gold, mint = "#ffcd61", "#74e3b1"
 
     def label(x, y, value, size=16, fill="#fff5ce", pixel=False, anchor="middle"):
         face = "pixel" if pixel else ""
         return f'<text class="{face}" x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" style="fill:{fill}">{value}</text>'
 
-    body += label(18, 29, "TRAINER 0817", 15, pixel=True, anchor="start")
+    body += label(51, 28, "TRAINER 0817", 14, pixel=True, anchor="start")
     body += label(380, 29, f"LV {s['level']}", 15, gold, True, "end")
-    body += '<path d="M18 42H382" stroke="#ef5047" stroke-width="3"/>'
     trainer = s["trainer"]
     metrics = [
         ("Commits", trainer["Commit"]),
         ("PRs opened", trainer["PullRequest"]),
         ("Public merges", s["merged"]),
         ("Issues", trainer["Issue"]),
-        ("Repos · 1 yr", trainer["repos"]),
+        ("Repos", trainer["repos"]),
         ("Public stars", trainer["stars"]),
     ]
     for i, (name, value) in enumerate(metrics):
@@ -295,14 +302,17 @@ def report(s, compact=False):
     else:
         body += '<path d="M400 16V162" stroke="#465173" stroke-width="2"/>'
     body += (
-        f'<g transform="translate({0 if compact else 400} {158 if compact else 8})">'
+        f'<g transform="translate({0 if compact else 400} {164 if compact else 8})">'
     )
-    body += label(18, 25, f"{s['xp']:,} XP", 18, mint, anchor="start")
+    body += label(18, 25, f"{s['xp']:,} XP", 14, mint, True, "start")
     body += label(382, 25, f"{s['remaining']} XP to next level", anchor="end")
     body += '<rect x="18" y="35" width="364" height="9" fill="#464865"/>'
     body += f'<rect x="18" y="35" width="{364 * (s["xp"] % 250) / 250}" height="9" fill="{mint}"/>'
-    body += label(18, 67, "Weekly XP", anchor="start")
-    body += label(382, 67, "Last 7 days", 15, gold, anchor="end")
+    for x in range(32, 382, 14):
+        body += f'<path d="M{x} 35v9" stroke="#202840" stroke-width="2"/>'
+    body += label(18, 67, "XP earned", anchor="start")
+    body += """<rect x="18" y="73" width="364" height="50" rx="4" fill="#131d33"/>
+    <path d="M18 89H382M18 105H382" stroke="#364565" stroke-dasharray="3 4"/>"""
     peak = max(1, max(s["weeks"]))
     for i, value in enumerate(s["weeks"]):
         x = 39 + i * 46

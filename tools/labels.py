@@ -114,23 +114,42 @@ write_tile(
     + '<path fill="#233864" d="M161 12v15l10-8z"/>',
 )
 
-# Match the horizontal Spotify embed so both pieces shrink together on mobile.
+# The 320 x 84 live equalizer and this header share the old 460 x 192 ratio.
+radio_height = round(320 * 192 / 460 - 84, 3)
 write_tile(
     "radio",
-    460,
-    40,
-    panel(460, 40, "#95283e", "#cf3548")
-    + ball(24, 20, red)
-    + lettering(47, 27, "POKEGEAR RADIO", 24)
-    + f'<path fill="{cream}" d="M79 11V9H81V7H85V9H83V11Z"/>'
-    + '<path fill="#202840" d="M201 8H285L277 32H193Z"/>'
-    + lettering(211, 26, "FM 817", 22, mint)
+    320,
+    radio_height,
+    panel(320, radio_height, "#428599", ink)
+    + '<path fill="#cf3548" d="M5 9H10V5H173L158 44H10V40H5Z"/>'
+    + ball(23, 24, red)
+    + lettering(43, 22, "POKEGEAR", 22)
+    + f'<path fill="{cream}" d="M73 8v-2h3v2z"/>'
+    + lettering(44, 38, "FM 817", 17, gold)
     + "".join(
-        f'<path stroke="#88243b" stroke-width="4" d="M{x} 12l-5 16"/>'
-        for x in range(301, 340, 8)
+        f'<rect x="{x}" y="{25 - h / 2}" width="4" height="{h}" fill="{mint}"/>'
+        for x, h in zip(range(180, 229, 7), [6, 14, 23, 10, 30, 18, 9], strict=True)
     )
-    + lettering(353, 26, "SPOTIFY", 22)
-    + f'<path fill="{gold}" d="M433 13v14l10-7z"/>',
+    + lettering(238, 31, "SPOTIFY", 19)
+    + f'<path fill="{gold}" d="M298 19v12l8-6z"/>',
+)
+
+# A small route marker between the social links and the first entry.
+trail = '<path stroke="#507585" stroke-width="2" stroke-dasharray="6 6" d="M4 18H496"/>'
+for direction in [1, -1]:
+    trail += f'<g transform="translate(250 0) scale({direction} 1)">'
+    for x in (27, 47, 80):
+        trail += f"""<g transform="translate({x} 7)">
+        <path fill="#287568" d="M0 14V4H4V8H7V0H11V8H14V4H18V14Z"/>
+        <path fill="#69e7a7" d="M0 4H4V8H0ZM7 0H11V5H7ZM14 4H18V8H14Z"/>
+        </g>"""
+    trail += (
+        f'<path fill="{gold}" d="M66 6h3v3h3v3h-3v3h-3v-3h-3V9h3zM120 12h4v4h-4z"/>'
+    )
+    trail += "</g>"
+(folder / "trail.svg").write_text(
+    f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="32" viewBox="0 0 500 32">{trail}{ball(250, 16, red)}</svg>',
+    encoding="utf-8",
 )
 
 for compact in (False, True):

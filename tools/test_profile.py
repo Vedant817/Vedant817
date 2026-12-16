@@ -100,3 +100,6 @@ class RouteTests(unittest.TestCase):
             self.assertIn("1,234", card)
             self.assertEqual(card.count("TRAINER 0817"), 1)
             self.assertNotIn(" IST", card)
+            self.assertIn("XP earned", card)
+            for old_label in ("Weekly XP", "Last 7 days", "1 yr"):
+                self.assertNotIn(old_label, card)
