@@ -106,12 +106,57 @@ for key, words, color in [
 
 write_tile(
     "play",
-    304,
-    60,
-    panel(304, 60, "#3762a8", gold)
-    + ball(32, 30, red)
-    + lettering(59, 40, "PLAY ROUTE 817", 32, ink)
-    + '<path fill="#233864" d="M258 19v22l13-11zM273 19v22l13-11z"/>',
+    182,
+    39,
+    panel(182, 39, "#3762a8", gold)
+    + ball(20, 19, red)
+    + lettering(39, 26, "PLAY ROUTE 817", 21, ink)
+    + '<path fill="#233864" d="M161 12v15l10-8z"/>',
+)
+
+# The live Spotify image sits between these two 320px cartridge pieces.
+case = "#d63b4b"
+rim = "#79253e"
+write_tile(
+    "radio",
+    320,
+    59,
+    f"""<path fill="{rim}" d="M0 59V12H6V6H12V0H308V6H314V12H320V59Z"/>
+    <path fill="{case}" d="M3 54V14H9V8H15V3H305V8H311V14H317V54Z"/>
+    <path fill="#ff8174" d="M15 4H305V7H15Z"/>
+    <path fill="{ink}" d="M0 59V52H68L85 36H320V59Z"/>
+    <circle cx="32" cy="27" r="20" fill="{ink}"/>
+    <circle cx="32" cy="27" r="17" fill="{cream}"/>
+    <circle cx="32" cy="27" r="14" fill="#207baa"/>
+    <circle cx="30" cy="24" r="11" fill="#44d6fc"/>
+    <circle cx="26" cy="20" r="5" fill="white"/>
+    <path d="M57 34h8v5h-8zM67 27h6v5h-6z" fill="{rim}"/>
+    <path d="M90 46H311" stroke="#444f70" stroke-width="3"/>"""
+    + lettering(90, 29, "POKEGEAR", 24)
+    + f'<path fill="{cream}" d="M122 13v-2h2V9h4v2h-2v2z"/>'
+    + lettering(181, 29, "RADIO", 24, gold)
+    + "".join(
+        f'<circle cx="{x}" cy="21" r="5" stroke="{ink}" stroke-width="2" fill="{c}"/>'
+        for x, c in [(266, cream), (282, gold), (298, mint)]
+    ),
+)
+write_tile(
+    "tuner",
+    320,
+    57,
+    f"""<path fill="{rim}" d="M0 0H320V44H314V50H308V57H12V51H6V45H0Z"/>
+    <path fill="{case}" d="M3 1H317V42H311V48H305V52H15V48H9V42H3Z"/>
+    <path fill="{ink}" d="M0 0H320V6H92L79 18H0Z"/>
+    <path d="M14 10H68" stroke="#495678" stroke-width="4"/>
+    <path fill="{ink}" d="M13 23H76V43H13Z"/>"""
+    + lettering(20, 38, "FM 817", 20, mint)
+    + "".join(
+        f'<path stroke="{rim}" stroke-width="4" d="M{x} 22l-4 17"/>'
+        for x in range(98, 142, 8)
+    )
+    + ball(165, 29, red)
+    + lettering(189, 35, "OPEN SPOTIFY", 21)
+    + '<path fill="#ffcf47" d="M298 21v15l10-8z"/>',
 )
 
 for compact in (False, True):

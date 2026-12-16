@@ -1,3 +1,5 @@
+<p align="right"><a href="https://vedant817.github.io/Vedant817/"><img src="assets/labels/play.svg" width="145" alt="Play Route 817" /></a></p>
+
 <div align="center">
 
 <h1><img src="assets/labels/name.svg" width="620" alt="Vedant Mahajan" /></h1>
@@ -28,27 +30,22 @@
 
 ## <img src="assets/labels/whoami.svg" width="390" alt="whoami --engineering" />
 
-I work on the parts of software that keep running after the happy-path demo ends: API boundaries, worker queues, cache strategy, schema design, background jobs, deployment scripts, logs, and failure paths.
-
-Current direction: Backend engineering with Java/Spring Boot, Node.js/TypeScript, Python, PostgreSQL, Redis, messaging systems, Docker/Kubernetes, and practical AI-agent workflows.
+I like tracing what happens when a write succeeds but the response never reaches the client.
 
 <img src="assets/labels/model.svg" alt="mental model: product flow → API contract → data model → failure modes → observability → deploy" />
 
 ## <img src="assets/labels/active.svg" width="390" alt="active_threads[]" />
 
-- `[services]` Designing production-oriented backends with explicit contracts and boringly reliable APIs.
-- `[distributed]` Studying retries, idempotency, queues, caching, consistency, and the failure modes between them.
-- `[runtime]` Going deeper with Kafka/RabbitMQ, Redis, Kubernetes, observability, and secure cloud deployment.
-- `[agents]` Building retrieval workflows and developer tools that automate real engineering work.
+- `[services]` Designing APIs that handle duplicate requests safely.
+- `[distributed]` Exploring backpressure and the transactional outbox pattern.
+- `[agents]` Building retrieval tools for developers.
 
 ## <img src="assets/labels/rules.svg" width="390" alt="operating_principles.yaml" />
 
 <img src="assets/labels/cycle.svg" alt="build → observe → break → debug → improve → automate" />
 
-- `workflow: real` — wire the actual path instead of hardcoding the demo.
-- `failure_mode: expected` — budget retries, set timeouts, degrade gracefully, and leave useful logs.
-- `complexity_budget: guarded` — keep the architecture legible before making it clever.
-- `non_functionals: first_class` — security, reliability, and observability ship with the feature.
+- `workflow: real` — test the full path, including the unhappy bits.
+- `complexity_budget: guarded` — keep the design easy to explain.
 - `done: verified` — evidence before victory laps.
 
 ## <img src="assets/labels/trace.svg" width="390" alt="request_path.trace" />
@@ -57,18 +54,17 @@ Current direction: Backend engineering with Java/Spring Boot, Node.js/TypeScript
   <img src="assets/sprites/172.gif" width="64" alt="Pichu" />　→　
   <img src="assets/sprites/25.gif" width="64" alt="Pikachu" />　→　
   <img src="assets/sprites/26.gif" width="64" alt="Raichu" />
-  <br/><strong>Idea　→　API contract　→　Distributed system</strong>
 </p>
 
 <img src="assets/labels/path.svg" alt="request → auth → validate → queue/cache → db → emit event → trace/log/metric" />
 
-| If the system has... | I start asking about... |
+| Component | First question |
 | --- | --- |
-| APIs | contracts, validation, idempotency, versioning, rate limits |
-| Queues | retries, ordering, poison messages, replay, duplicate handling |
-| Databases | indexes, transactions, migrations, connection pools, slow queries |
-| Caches | invalidation, TTLs, stampedes, consistency, fallback paths |
-| Deployments | health checks, rollbacks, config, secrets, observability |
+| APIs | Can older clients still call this endpoint? |
+| Queues | Can one bad message block the queue? |
+| Databases | Which query slows down as the table grows? |
+| Caches | What hits the database when a popular key expires? |
+| Deployments | Can we roll back after the migration? |
 
 ## <img src="assets/labels/tools.svg" width="390" alt="toolchain.lock" />
 
@@ -85,24 +81,20 @@ Current direction: Backend engineering with Java/Spring Boot, Node.js/TypeScript
 </tr>
 </table>
 
-**Engineering interests:** distributed systems · system design · observability · reliability engineering · event-driven architecture · AI agents · developer experience
-
 ## <img src="assets/labels/shipped.svg" width="390" alt="shipped_evidence.log" />
 
-- Worked across backend, automation, and cloud-platform software engineering contexts.
-- Built and validated REST APIs, service workflows, CI/CD-integrated checks, and database-backed systems.
-- Worked with recovery-oriented flows: health checks, failover thinking, alerts, and operational readiness.
-- Collaborated across software engineering, DevOps, and product boundaries while keeping implementation details appropriately scoped.
+- Built database-backed REST APIs and automated checks in CI/CD.
+- Worked on health checks, alerts, and recovery procedures.
 
 ## <img src="assets/labels/notes.svg" width="390" alt="rabbit_hole.log" />
 
-Writing notes on: idempotent APIs, Kafka delivery semantics, Redis rate limiting, database indexing, Kubernetes probes, distributed locks, retry/backoff strategies, DNS, networking, API reliability, LLD, and system design.
-
-**Currently poking at** · outbox pattern, backpressure, dead-letter queues, cache stampede control, trace IDs
+Field notes on Kafka delivery guarantees, Redis rate limits, distributed locks, Kubernetes probes, and DNS.
 
 ## <img src="assets/labels/music.svg" width="390" alt="now_playing" />
 
-[![spotify-github-profile](https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&cover_image=true&theme=spotify-embed&show_offline=false&background_color=121212&interchange=true&profanity=true&hide_remaster=true&mode=dark&bar_color=53b14f&bar_color_cover=true)](https://github.com/kittinan/spotify-github-profile)
+<p align="center">
+  <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;redirect=true"><img src="assets/labels/radio.svg" align="middle" width="320" alt="Pokégear Radio" /><br/><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;cover_image=true&amp;theme=default&amp;border_radius=0&amp;show_offline=false&amp;background_color=202840&amp;interchange=false&amp;profanity=true&amp;hide_remaster=true&amp;bar_color=ffcf47&amp;bar_color_cover=false" align="middle" width="320" alt="Spotify track and cover art" /><br/><img src="assets/labels/tuner.svg" align="middle" width="320" alt="Open Spotify" /></a>
+</p>
 
 ## <img src="assets/labels/trainer.svg" width="390" alt="trainer_card" />
 
@@ -115,12 +107,10 @@ Writing notes on: idempotent APIs, Kafka delivery semantics, Redis rate limiting
   <img src="https://raw.githubusercontent.com/Vedant817/Vedant817/output/report.svg" width="100%" alt="GitHub XP, level, public merged pull requests and eight weekly totals, oldest first.">
 </picture>
 
-One GitHub contribution earns **1 XP**. Every **250 XP** unlocks a level. The last bar includes today so far in UTC.
+<br/>
 
 <div align="center">
 
 <img src="assets/labels/reliability.svg" width="680" alt="reliability = good defaults + observability + graceful failure" />
-
-<a href="https://vedant817.github.io/Vedant817/"><img src="assets/labels/play.svg" width="285" alt="Play Route 817" /></a>
 
 </div>
