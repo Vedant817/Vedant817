@@ -21,7 +21,7 @@ def heading(text, index):
     # Short, fixed-width labels keep the command legible on narrow profiles.
     size = min(31, int(322 / (len(text) * 0.4)))
     color = ["#ef5047", "#41bfc3", "#edaa36", "#9371ce"][index % 4]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="390" height="52" viewBox="0 0 390 52">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="390" height="68" viewBox="0 -16 390 68">
 {face("vt323")}
 <path d="M7 2H374L388 16V43L381 50H7L2 45V7Z" fill="#202840"/>
 <path d="M7 4H373L386 17" fill="none" stroke="{color}" stroke-width="4"/>
@@ -97,12 +97,12 @@ for key, words, color in [
     ("entry", "Entry", mint),
 ]:
     width = 48 + len(words) * 10
-    write_tile(
-        key,
-        width,
-        42,
-        panel(width, 42, color) + ball(21, 21, color) + lettering(39, 29, words, 24),
-    )
+    body = panel(width, 42, color) + ball(21, 21, color) + lettering(39, 29, words, 24)
+    # Keep gutters even when the social links wrap onto two rows on phones.
+    if key in {"portfolio", "linkedin", "email", "leetcode"}:
+        write_tile(key, width + 18, 54, f'<g transform="translate(9 6)">{body}</g>')
+    else:
+        write_tile(key, width, 42, body)
 
 write_tile(
     "play",

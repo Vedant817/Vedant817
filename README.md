@@ -4,16 +4,18 @@
 
 <h1><img src="assets/labels/name.svg" width="500" alt="Vedant Mahajan" /></h1>
 
+<p align="center">
 <picture>
   <source media="(max-width: 650px)" srcset="https://raw.githubusercontent.com/Vedant817/Vedant817/main/assets/labels/intro-small.svg" />
   <img src="assets/labels/intro.svg" width="800" alt="Backend Systems · Distributed Systems · Cloud Infrastructure · AI Agents. I turn messy product ideas into APIs, workers, and queues that the next engineer can debug." />
 </picture>
+</p>
 
 <p align="center">
-<a href="https://vedantmahajan.vercel.app/"><img src="assets/labels/portfolio.svg" width="107" alt="Portfolio" /></a>
-<a href="https://www.linkedin.com/in/vedant-mahajan-051b66170/"><img src="assets/labels/linkedin.svg" width="99" alt="LinkedIn" /></a>
-<a href="mailto:vedantmahajan271@gmail.com"><img src="assets/labels/email.svg" width="74" alt="Email" /></a>
-<a href="https://leetcode.com/u/Vedant817/"><img src="assets/labels/leetcode.svg" width="99" alt="LeetCode" /></a>
+<a href="https://vedantmahajan.vercel.app/"><img src="assets/labels/portfolio.svg" width="121" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/vedant-mahajan-051b66170/"><img src="assets/labels/linkedin.svg" width="113" alt="LinkedIn" /></a>
+<a href="mailto:vedantmahajan271@gmail.com"><img src="assets/labels/email.svg" width="88" alt="Email" /></a>
+<a href="https://leetcode.com/u/Vedant817/"><img src="assets/labels/leetcode.svg" width="113" alt="LeetCode" /></a>
 </p>
 
 <p align="center">
@@ -26,6 +28,7 @@
 
 <details name="pokedex" open>
 <summary><kbd>01</kbd> <strong>Trainer</strong> · <code>whoami</code></summary>
+<br/>
 
 | <img src="assets/labels/field.svg" width="115" alt="Dex field" /> | <img src="assets/labels/entry.svg" width="80" alt="Entry" /> |
 | --- | --- |
@@ -38,6 +41,7 @@
 
 <details name="pokedex">
 <summary><kbd>02</kbd> <strong>Party</strong> · <code>team --roles</code></summary>
+<br/>
 
 | Pokémon | On call for |
 | --- | --- |
@@ -52,6 +56,7 @@
 
 <details name="pokedex">
 <summary><kbd>03</kbd> <strong>Moves</strong> · <code>battle.log</code></summary>
+<br/>
 
 **A wild timeout appeared!** Your order went through, but the receipt never arrived.
 
@@ -75,6 +80,7 @@ The write succeeded. The client timed out. **Is it safe to retry?**
 
 <details>
 <summary><code>debug --verbose</code> · Preflight checks</summary>
+<br/>
 
 <img src="assets/labels/reliability.svg" width="680" alt="reliability = good defaults + observability + graceful failure" />
 
@@ -109,6 +115,7 @@ The write succeeded. The client timed out. **Is it safe to retry?**
 
 <details>
 <summary><code>stack --list</code> · All tools</summary>
+<br/>
 
 - Java · Spring Boot · Node.js · TypeScript · Python · FastAPI · Express.js · REST APIs
 - PostgreSQL · MySQL · Redis · Kafka · RabbitMQ · MongoDB · database design
@@ -117,10 +124,12 @@ The write succeeded. The client timed out. **Is it safe to retry?**
 </details>
 
 <p align="center">
+  <br/>
   <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;redirect=true"><img src="assets/labels/radio.svg" align="middle" width="390" alt="Pokégear Radio · FM 817" /><br/><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;cover_image=true&amp;theme=spotify-embed&amp;mode=dark&amp;show_offline=false&amp;interchange=false&amp;profanity=true&amp;hide_remaster=true" align="middle" width="390" alt="Open the current track in Spotify" /></a>
 </p>
 
 <p align="center">
+<br/>
 <picture>
   <source media="(max-width: 650px)" srcset="https://raw.githubusercontent.com/Vedant817/Vedant817/output/compact.svg">
   <img src="https://raw.githubusercontent.com/Vedant817/Vedant817/output/report.svg" width="100%" alt="Trainer 0817 — commits, pull requests, public merges, issues, repos, stars, level and eight weeks of XP.">
