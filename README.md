@@ -2,41 +2,29 @@
 
 <h1><img src="assets/labels/name.svg" width="620" alt="Vedant Mahajan" /></h1>
 
-**Backend Systems · Distributed Systems · Cloud Infrastructure · AI Agents**
+<picture>
+  <source media="(max-width: 650px)" srcset="https://raw.githubusercontent.com/Vedant817/Vedant817/main/assets/labels/intro-small.svg" />
+  <img src="assets/labels/intro.svg" width="800" alt="Backend Systems · Distributed Systems · Cloud Infrastructure · AI Agents. I compile messy product ideas into APIs, workers, queues, and deployable systems — with boring reliability, observable failure modes, and architecture another engineer can debug." />
+</picture>
 
-I compile messy product ideas into APIs, workers, queues, and deployable systems —
-with boring reliability, observable failure modes, and architecture another engineer can debug.
-
-[![Portfolio](https://img.shields.io/badge/portfolio-0b1220?style=flat&logo=vercel&logoColor=white)](https://vedantmahajan.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/linkedin-0a66c2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vedant-mahajan-051b66170/)
-[![Email](https://img.shields.io/badge/email-1f6feb?style=flat&logo=gmail&logoColor=white)](mailto:vedantmahajan271@gmail.com)
-[![LeetCode](https://img.shields.io/badge/leetcode-FFA116?style=flat&logo=leetcode&logoColor=black)](https://leetcode.com/u/Vedant817/)
-
-</div>
-
-<div align="center">
-
-<img src="bunny_cropped.png" alt="Pixel art bunny mascot" width="150" />
+<a href="https://vedantmahajan.vercel.app/"><img src="assets/labels/portfolio.svg" height="40" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/vedant-mahajan-051b66170/"><img src="assets/labels/linkedin.svg" height="40" alt="LinkedIn" /></a>
+<a href="mailto:vedantmahajan271@gmail.com"><img src="assets/labels/email.svg" height="40" alt="Email" /></a>
+<a href="https://leetcode.com/u/Vedant817/"><img src="assets/labels/leetcode.svg" height="40" alt="LeetCode" /></a>
 
 <img src="assets/sprites/1.gif" alt="Animated Bulbasaur — data and Postgres" width="14%" /> <img src="assets/sprites/4.gif" alt="Animated Charmander — deploys and CI/CD" width="14%" /> <img src="assets/sprites/7.gif" alt="Animated Squirtle — queues and Kafka" width="14%" /> <img src="assets/sprites/25.gif" alt="Animated Pikachu — caches and Redis" width="14%" /> <img src="assets/sprites/94.gif" alt="Animated Gengar — observability, logs and traces" width="14%" /> <img src="assets/sprites/133.gif" alt="Animated Eevee — AI agents, evolves to any workflow" width="14%" />
-
-<sub>Bulbasaur · data　 Charmander · deploys　 Squirtle · queues<br/>Pikachu · cache　 Gengar · traces　 Eevee · agents</sub>
-
-<p><code>backend systems / queues / caches / logs / deploys</code></p>
-
-<sub><code>mode: curious systems gremlin · logs before vibes · retries with budgets · ship, observe, tighten</code></sub>
 
 </div>
 
 ## <img src="assets/labels/dex.svg" width="390" alt="pokedex_entry_0817" />
 
-| Dex field | Entry |
+| ![Dex field](assets/labels/field.svg) | ![Entry](assets/labels/entry.svg) |
 | --- | --- |
-| **Species** | Backend Engineer — Systems sub-type |
-| **Category** | Distributed systems Pokémon |
-| **Habitat** | Production logs, queues and deploys, around 2:00am |
-| **Abilities** | Idempotency · Retry-with-budget · Graceful degradation |
-| **Hidden ability** | Observability — sees the invisible failure |
+| ![Species](assets/labels/species.svg) | Backend Engineer — Systems sub-type |
+| ![Category](assets/labels/category.svg) | Distributed systems Pokémon |
+| ![Habitat](assets/labels/habitat.svg) | Production logs, queues and deploys, around 2:00am |
+| ![Abilities](assets/labels/abilities.svg) | Idempotency · Retry-with-budget · Graceful degradation |
+| ![Hidden ability](assets/labels/hidden.svg) | Observability — sees the invisible failure |
 
 ## <img src="assets/labels/whoami.svg" width="390" alt="whoami --engineering" />
 
@@ -44,11 +32,7 @@ I work on the parts of software that keep running after the happy-path demo ends
 
 Current direction: Backend engineering with Java/Spring Boot, Node.js/TypeScript, Python, PostgreSQL, Redis, messaging systems, Docker/Kubernetes, and practical AI-agent workflows.
 
-```text
-mental model: product flow -> API contract
-  -> data model -> failure modes
-  -> observability -> deploy
-```
+<img src="assets/labels/model.svg" alt="mental model: product flow → API contract → data model → failure modes → observability → deploy" />
 
 ## <img src="assets/labels/active.svg" width="390" alt="active_threads[]" />
 
@@ -59,9 +43,7 @@ mental model: product flow -> API contract
 
 ## <img src="assets/labels/rules.svg" width="390" alt="operating_principles.yaml" />
 
-```text
-build → observe → break → debug → improve → automate
-```
+<img src="assets/labels/cycle.svg" alt="build → observe → break → debug → improve → automate" />
 
 - `workflow: real` — wire the actual path instead of hardcoding the demo.
 - `failure_mode: expected` — budget retries, set timeouts, degrade gracefully, and leave useful logs.
@@ -78,11 +60,7 @@ build → observe → break → debug → improve → automate
   <br/><strong>Idea　→　API contract　→　Distributed system</strong>
 </p>
 
-```text
-request -> auth -> validate
-  -> queue/cache -> db -> emit event
-  -> trace/log/metric
-```
+<img src="assets/labels/path.svg" alt="request → auth → validate → queue/cache → db → emit event → trace/log/metric" />
 
 | If the system has... | I start asking about... |
 | --- | --- |
@@ -94,23 +72,18 @@ request -> auth -> validate
 
 ## <img src="assets/labels/tools.svg" width="390" alt="toolchain.lock" />
 
-**Backend**
-
-![Backend](https://skillicons.dev/icons?i=java,spring,nodejs,ts,python,fastapi,express&perline=7)
-
-Java · Spring Boot · Node.js · TypeScript · Python · FastAPI · Express.js · REST APIs
-
-**Data + Messaging**
-
-![Data](https://skillicons.dev/icons?i=postgres,mysql,redis,kafka,mongodb&perline=7)
-
-PostgreSQL · MySQL · Redis · Kafka · RabbitMQ · MongoDB · database design
-
-**Infra + Cloud**
-
-![Infra](https://skillicons.dev/icons?i=docker,kubernetes,nginx,githubactions,aws,vercel,linux&perline=7)
-
-Docker · Kubernetes · Nginx · GitHub Actions · AWS · Vercel · Linux
+<table>
+<tr>
+<th width="33%"><img src="assets/labels/backend.svg" alt="Backend" /></th>
+<th width="33%"><img src="assets/labels/data.svg" alt="Data + Messaging" /></th>
+<th width="33%"><img src="assets/labels/infra.svg" alt="Infra + Cloud" /></th>
+</tr>
+<tr>
+<td valign="top" align="center"><img src="https://skillicons.dev/icons?i=java,spring,nodejs,ts,python,fastapi,express&amp;perline=4" alt="Backend tools" /><br/><br/>Java · Spring Boot · Node.js · TypeScript · Python · FastAPI · Express.js · REST APIs</td>
+<td valign="top" align="center"><img src="https://skillicons.dev/icons?i=postgres,mysql,redis,kafka,mongodb&amp;perline=4" alt="Data + Messaging tools" /><br/><br/>PostgreSQL · MySQL · Redis · Kafka · RabbitMQ · MongoDB · database design</td>
+<td valign="top" align="center"><img src="https://skillicons.dev/icons?i=docker,kubernetes,nginx,githubactions,aws,vercel,linux&amp;perline=4" alt="Infra + Cloud tools" /><br/><br/>Docker · Kubernetes · Nginx · GitHub Actions · AWS · Vercel · Linux</td>
+</tr>
+</table>
 
 **Engineering interests:** distributed systems · system design · observability · reliability engineering · event-driven architecture · AI agents · developer experience
 
@@ -121,18 +94,11 @@ Docker · Kubernetes · Nginx · GitHub Actions · AWS · Vercel · Linux
 - Worked with recovery-oriented flows: health checks, failover thinking, alerts, and operational readiness.
 - Collaborated across software engineering, DevOps, and product boundaries while keeping implementation details appropriately scoped.
 
-**Battle record** · [Keyset pagination in SelfGraph](https://github.com/hydra-db/selfgraph/pull/1430) · [Task timeouts in Kestra](https://github.com/kestra-io/blueprints/pull/5145)
-
 ## <img src="assets/labels/notes.svg" width="390" alt="rabbit_hole.log" />
 
 Writing notes on: idempotent APIs, Kafka delivery semantics, Redis rate limiting, database indexing, Kubernetes probes, distributed locks, retry/backoff strategies, DNS, networking, API reliability, LLD, and system design.
 
-```text
-currently poking at:
-  outbox pattern, backpressure,
-  dead-letter queues, cache stampede control,
-  trace IDs
-```
+**Currently poking at** · outbox pattern, backpressure, dead-letter queues, cache stampede control, trace IDs
 
 ## <img src="assets/labels/music.svg" width="390" alt="now_playing" />
 
@@ -151,20 +117,10 @@ currently poking at:
 
 One GitHub contribution earns **1 XP**. Every **250 XP** unlocks a level. The last bar includes today so far in UTC.
 
-## <img src="assets/labels/contact.svg" width="390" alt="handshake" />
+<div align="center">
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-vedantmahajan.vercel.app-0b1220?style=flat&logo=vercel&logoColor=white)](https://vedantmahajan.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Vedant%20Mahajan-0a66c2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vedant-mahajan-051b66170/)
-[![Email](https://img.shields.io/badge/Email-vedantmahajan271%40gmail.com-1f6feb?style=flat&logo=gmail&logoColor=white)](mailto:vedantmahajan271@gmail.com)
+<img src="assets/labels/reliability.svg" width="680" alt="reliability = good defaults + observability + graceful failure" />
 
-```text
-reliability = good defaults
-            + observability
-            + graceful failure
-```
+<a href="https://vedant817.github.io/Vedant817/"><img src="assets/labels/play.svg" width="285" alt="Play Route 817" /></a>
 
----
-
-[▶ Play Route 817](https://vedant817.github.io/Vedant817/) · [Open quest](https://vedant817.github.io/Vedant817/#quest) · [Recent merges](https://vedant817.github.io/Vedant817/#record)
-
-<sub>Fan-made Pokémon theme · [Sprites](https://github.com/PokeAPI/sprites) · Press Start 2P and VT323 · GitHub stats generated in-house</sub>
+</div>
