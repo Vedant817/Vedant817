@@ -1,7 +1,8 @@
 """Optional Playwright smoke checks for dist/ or a supplied public URL."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
 url = sys.argv[1] if len(sys.argv) > 1 else Path("dist/index.html").resolve().as_uri()
@@ -12,7 +13,7 @@ with sync_playwright() as runner:
             viewport={"width": width, "height": 900}, has_touch=width < 500
         )
         errors = []
-        page.on("pageerror", lambda err: errors.append(str(err)))
+        page.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
         page.goto(url)
         page.wait_for_function("typeof ready !== 'undefined' && ready")
         assert page.evaluate("document.body.scrollWidth <= innerWidth")
@@ -38,9 +39,17 @@ with sync_playwright() as runner:
             assert page.locator("#title").inner_text() == page.evaluate(
                 f"stops[{i}].name"
             )
+            if 1 <= i <= 5:
+                correct = [1, 0, 1, 0, 1][i - 1]
+                page.locator(".option").nth(1 - correct).click()
+                assert page.locator(".trial [role=status]").inner_text()
+                assert not page.locator(".trial.won").count()
+                page.locator(".option").nth(correct).click()
+                page.wait_for_selector(".trial.won")
             page.keyboard.press("Escape")
         page.reload()
         page.wait_for_function("typeof ready !== 'undefined' && ready")
+        assert page.evaluate("earned.size===5")
         assert page.locator("#count").inner_text() == "7/7"
         page.keyboard.press("Enter")
         page.wait_for_selector("dialog[open]")

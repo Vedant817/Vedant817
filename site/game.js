@@ -106,11 +106,69 @@ let sound,
   last = 0,
   frameId,
   ready = false;
-let visited = new Set();
+const trials = {
+  1: [
+    "Dispatch",
+    "Both riders read “available” at the same time. Choose the update that can only succeed once.",
+    [
+      "Read again, then write",
+      "Claim only if still available in one atomic write",
+    ],
+    1,
+    "Another request can slip between a read and a write. Try one indivisible operation.",
+    "Only the winner changes the row. The losing request sees that no row matched.",
+  ],
+  2: [
+    "Delivery",
+    "A worker committed a credit, then crashed before acknowledging the message. The broker sends it again.",
+    [
+      "Store the message ID and credit in one transaction",
+      "Increase the retry delay",
+    ],
+    0,
+    "Waiting longer still applies the same credit twice. How could the database recognize it?",
+    "A unique message ID prevents the second transaction from applying another credit.",
+  ],
+  3: [
+    "Sync",
+    "The server must store a note without reading it. Where should encryption happen?",
+    ["On the server after upload", "On the device before upload"],
+    1,
+    "The server has already seen the plaintext by then.",
+    "The device sends ciphertext and keeps the key. The server can store the encrypted note.",
+  ],
+  4: [
+    "Archive",
+    "A write exists only in RAM. The machine loses power. What could restore that write on restart?",
+    [
+      "A durable log flushed before acknowledging",
+      "An in-memory copy with a longer TTL",
+    ],
+    0,
+    "Both copies disappear when power goes out. A TTL only controls expiration.",
+    "The process can replay the durable log to reconstruct the value.",
+  ],
+  5: [
+    "Workshop",
+    "Two agents need separate working directories and a shared Git object database.",
+    [
+      "Open two terminals in the same checkout",
+      "Give each branch its own worktree",
+    ],
+    1,
+    "Both terminals still edit the same files.",
+    "Each worktree has its own checked-out files and index. You still review conflicts when merging.",
+  ],
+};
+let visited = new Set(),
+  earned = new Set();
 try {
   const saved = JSON.parse(localStorage.getItem("route817-v1") || "{}");
   visited = new Set(
     (saved.stamps || []).filter((i) => Number.isInteger(i) && stops[i]),
+  );
+  earned = new Set(
+    (saved.earned || []).filter((i) => visited.has(i) && trials[i]),
   );
   if (typeof saved.reduced === "boolean") reduced = saved.reduced;
   if (Number.isInteger(saved.last) && stops[saved.last]) {
@@ -125,6 +183,7 @@ function save() {
       "route817-v1",
       JSON.stringify({
         stamps: [...visited],
+        earned: [...earned],
         last: visited.has(selected) ? selected : null,
         reduced,
       }),
@@ -259,6 +318,37 @@ function popup(title, kicker) {
   modal.scrollTop = 0;
   return body;
 }
+function trial(i, body) {
+  const [name, question, answers, correct, retry, success] = trials[i];
+  const panel = node("section", "", "trial");
+  const result = node("p");
+  result.setAttribute("role", "status");
+  panel.append(node("strong", name + " challenge"), node("p", question));
+  function reward() {
+    result.textContent = "★ " + name + " badge earned. " + success;
+    panel.querySelectorAll("button").forEach((button) => button.remove());
+    panel.classList.add("won");
+  }
+  answers.forEach((answer, j) => {
+    const option = node("button", answer, "option");
+    option.onclick = () => {
+      if (j !== correct) {
+        result.textContent = retry;
+        tone(196);
+      } else {
+        earned.add(i);
+        save();
+        tone(988);
+        reward();
+      }
+      result.scrollIntoView({ block: "nearest" });
+    };
+    panel.append(option);
+  });
+  panel.append(result);
+  if (earned.has(i)) reward();
+  body.append(panel);
+}
 function visit(i) {
   const s = stops[i],
     fresh = !visited.has(i);
@@ -269,12 +359,17 @@ function visit(i) {
   draw();
   tone(fresh ? 880 : 660);
   const body = popup(s.name, s.npc);
+  intro(
+    s.npc,
+    "You’re at " + s.name + ". Open your bag to choose another stop.",
+  );
   body.append(
     node("p", s.line),
     node("p", s.detail),
     link(s.link + " ↗", s.url, "action"),
   );
   if (i === 6) addPRs(body, 3);
+  if (trials[i]) trial(i, body);
   if (i === 0)
     body.append(
       link("Latest push · " + stats.latest.name, stats.latest.url, "pr"),
@@ -321,11 +416,21 @@ function bag() {
     );
     btn.onclick = () => {
       modal.close();
+      if ($("game").hidden) {
+        location.hash = "map";
+        changeMode(false);
+      }
       travel(i);
     };
     body.append(btn);
   }
-  body.append(node("small", "GitHub milestones"));
+  body.append(node("strong", "Engineering badges · " + earned.size + "/5"));
+  for (const [id, challenge] of Object.entries(trials)) {
+    body.append(
+      node("div", (earned.has(Number(id)) ? "★ " : "☆ ") + challenge[0]),
+    );
+  }
+  body.append(node("strong", "GitHub milestones"));
   for (const [label, done] of [
     ["First public merge", stats.merged >= 1],
     ["100 merged PRs", stats.merged >= 100],
@@ -336,7 +441,14 @@ function bag() {
 }
 $("pack").onclick = bag;
 modal.addEventListener("click", (e) => {
-  if (e.target === modal && e.clientX < modal.getBoundingClientRect().left)
+  const r = modal.getBoundingClientRect();
+  if (
+    e.target === modal &&
+    (e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom)
+  )
     modal.close();
 });
 function distance(x, y) {
@@ -683,6 +795,8 @@ function changeMode(list) {
     draw();
     frameId = requestAnimationFrame(frame);
   }
+  if (location.hash === "#record") $("record").scrollIntoView();
+  else window.scrollTo(0, 0);
 }
 $("mapTab").onclick = () => {
   location.hash = "map";

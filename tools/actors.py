@@ -1,20 +1,21 @@
 """Hand-drawn character tiles with transparent backgrounds."""
 
-from PIL import Image
 from pathlib import Path
 
-palette = dict(
-    k="26233c",
-    w="fff8dd",
-    p="ff9092",
-    b="b6bed5",
-    r="e64445",
-    y="ffcf47",
-    a="ed823e",
-    g="57b875",
-    c="74dfda",
-    v="9475e2",
-)
+from PIL import Image
+
+palette = {
+    "k": "26233c",
+    "w": "fff8dd",
+    "p": "ff9092",
+    "b": "b6bed5",
+    "r": "e64445",
+    "y": "ffcf47",
+    "a": "ed823e",
+    "g": "57b875",
+    "c": "74dfda",
+    "v": "9475e2",
+}
 tiles = {
     "pip": [
         "...kk.....kk...",

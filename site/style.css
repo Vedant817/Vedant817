@@ -448,3 +448,26 @@ dialog .small {
     display: none;
   }
 }
+.trial {
+  padding: 16px;
+  margin: 12px 0;
+  background: #f0e4c8;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+}
+.trial.won {
+  background: #d0f1d4;
+}
+.trial p:last-child {
+  margin-bottom: 0;
+}
+.option {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  text-align: left;
+}
+#inside > strong {
+  display: block;
+  margin-top: 16px;
+}

@@ -1,8 +1,8 @@
+import profile as route
 import unittest
 from datetime import datetime, timedelta
-from xml.etree import ElementTree
 from unittest.mock import patch
-import profile as route
+from xml.etree import ElementTree
 
 
 class RouteTests(unittest.TestCase):
@@ -30,7 +30,7 @@ class RouteTests(unittest.TestCase):
         ]
         user = {
             "repositories": {
-                "nodes": [dict(name="project", isArchived=False, pushedAt="today")]
+                "nodes": [{"name": "project", "isArchived": False, "pushedAt": "today"}]
             },
             "contributionsCollection": {
                 "contributionCalendar": {"weeks": [{"contributionDays": days}]}
@@ -59,14 +59,14 @@ class RouteTests(unittest.TestCase):
             self.assertNotIn("https:", art)
         for compact in (True, False):
             card = route.report(
-                dict(
-                    weeks=[0] * 8,
-                    xp=0,
-                    remaining=250,
-                    level=1,
-                    merged=0,
-                    updated="2026-01-01T12:00",
-                ),
+                {
+                    "weeks": [0] * 8,
+                    "xp": 0,
+                    "remaining": 250,
+                    "level": 1,
+                    "merged": 0,
+                    "updated": "2026-01-01T12:00",
+                },
                 compact,
             )
             ElementTree.fromstring(card)

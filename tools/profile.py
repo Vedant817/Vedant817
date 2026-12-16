@@ -1,19 +1,18 @@
 """Build the public map, data and field report. No dependency beyond Python 3.11."""
 
-from base64 import b64encode
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
-from xml.etree import ElementTree
 import json
 import os
 import shutil
 import subprocess
 import urllib.request
+from base64 import b64encode
+from datetime import UTC, datetime, timedelta, timezone
+from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 IST = timezone(timedelta(hours=5, minutes=30))
-UTC = timezone.utc
 
 
 def graphql(query):
@@ -84,29 +83,29 @@ def activity(now):
     )
     prs = sorted(
         [
-            dict(
-                title=p["title"],
-                url=p["url"],
-                repo=p["repository"]["nameWithOwner"],
-                date=p["mergedAt"][:10],
-            )
+            {
+                "title": p["title"],
+                "url": p["url"],
+                "repo": p["repository"]["nameWithOwner"],
+                "date": p["mergedAt"][:10],
+            }
             for p in data["merged"]["nodes"]
             if p.get("mergedAt") and not p["repository"]["isPrivate"]
         ],
         key=lambda p: p["date"],
         reverse=True,
     )
-    return dict(
-        xp=xp,
-        level=1 + xp // 250,
-        remaining=250 - xp % 250,
-        weeks=weeks,
-        merged=data["merged"]["issueCount"],
-        prs=prs,
-        latest=latest,
-        updated=now.isoformat(timespec="minutes"),
-        through=str(today),
-    )
+    return {
+        "xp": xp,
+        "level": 1 + xp // 250,
+        "remaining": 250 - xp % 250,
+        "weeks": weeks,
+        "merged": data["merged"]["issueCount"],
+        "prs": prs,
+        "latest": latest,
+        "updated": now.isoformat(timespec="minutes"),
+        "through": str(today),
+    }
 
 
 def world(now):
@@ -135,7 +134,7 @@ def world(now):
     festival = (
         local.month == 12 and local.day >= 20 or local.month == 1 and local.day <= 2
     )
-    return dict(season=season, phase=phase, friend=friend, festival=festival)
+    return {"season": season, "phase": phase, "friend": friend, "festival": festival}
 
 
 def embed(name):
@@ -186,7 +185,16 @@ def banner(s):
             f'<circle cx="{x}" cy="{96 + x % 7}" r="2" fill="{c}"/>'
             for x, c in zip(range(5, 600, 10), ["#ff6a58", "#ffdb65", "#7dfff7"] * 20)
         )
-    scene += picture("train", 0, 288, 66, 24, "train")
+    scene += '<g class="train">' + picture("train", 0, 288, 66, 24)
+    crates = min(5, s.get("weeks", [0])[-1] // 50)
+    if crates:
+        scene += '<rect x="65" y="297" width="44" height="15" fill="#26233c"/>'
+        scene += '<rect x="67" y="299" width="40" height="10" fill="#e1a345"/>'
+        scene += "".join(
+            f'<rect x="{68 + i * 8}" y="300" width="6" height="7" fill="#704343"/>'
+            for i in range(crates)
+        )
+    scene += "</g>"
     scene += '<ellipse cx="274" cy="211" rx="19" ry="4" fill="#342642" opacity=".35"/>'
     scene += picture("pip", 259, 177, 30, 34, "pip") + picture(
         s["friend"], 297, 191, 22, 20, "pal"
@@ -207,7 +215,7 @@ def banner(s):
 @media (prefers-reduced-motion:no-preference){
 .train{animation:ride 22s linear -10s infinite}
 .pal{animation:hop 4s steps(3) infinite}
-@keyframes ride{from{transform:translateX(610px)}to{transform:translateX(-80px)}}
+@keyframes ride{from{transform:translateX(610px)}to{transform:translateX(-115px)}}
 @keyframes hop{0%,78%,100%{transform:none}88%{transform:translateY(-5px)}}
 }""",
     )

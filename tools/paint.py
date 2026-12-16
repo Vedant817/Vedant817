@@ -1,9 +1,10 @@
 """Render the Route 817 tile art. Run from the project root with Pillow."""
 
-from PIL import Image, ImageDraw
-from random import Random
-from pathlib import Path
 import math
+from pathlib import Path
+from random import Random
+
+from PIL import Image, ImageDraw
 
 out = Path("site")
 ink = "#232940"
