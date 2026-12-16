@@ -16,7 +16,7 @@ That’s usually where I start drawing boxes, reading logs, and making the same 
 
 ## Choose a stop
 
-Pip, my day-one bunny mascot, is waiting on the bridge. Tap a sign or walk with **WASD** or the **arrow keys**. Press **Enter** to talk and **B** to open your bag. Collect seven stamps to meet a rare companion. Solve the five engineering challenges to earn badges.
+Pip, my day-one bunny mascot, is waiting on the bridge. Tap a sign or walk with **WASD** or the **arrow keys**. Press **Enter** to talk and **B** to open your bag. Collect seven stamps to meet a rare companion. Earn five engineering badges to unlock the summit balloon and choose your own season and time of day.
 
 Prefer to stay here? Open a field note below.
 
@@ -70,7 +70,7 @@ I built a [Redis-like database in TypeScript](https://github.com/Vedant817/Redis
 - **A scan could run indefinitely.** I added 30-minute task timeouts to six Python flows in [Kestra Blueprints #5145](https://github.com/kestra-io/blueprints/pull/5145).
 - **A filtered list used offset pagination.** I switched it to keyset pagination in [SelfGraph #1430](https://github.com/hydra-db/selfgraph/pull/1430).
 
-[Read the latest entries in the post office](https://vedant817.github.io/Vedant817/#record) · [All public merges](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AVedant817+is%3Apublic)
+[See the open quest](https://vedant817.github.io/Vedant817/#quest) · [Read the latest entries in the post office](https://vedant817.github.io/Vedant817/#record) · [All public merges](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AVedant817+is%3Apublic)
 
 ## Training log
 

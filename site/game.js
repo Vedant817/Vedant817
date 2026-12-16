@@ -210,7 +210,26 @@ function addPRs(container, n) {
     container.append(a);
   }
 }
+function showQuest(container) {
+  const q = stats.quest;
+  const title = q ? "Open quest" : "Latest push";
+  const item = link(
+    q?.title ?? stats.latest.name,
+    q?.url ?? stats.latest.url,
+    "quest-link",
+  );
+  item.append(
+    node(
+      "small",
+      q
+        ? q.repo + " · Open PR updated " + q.updated
+        : stats.latest.pushedAt.slice(0, 10),
+    ),
+  );
+  container.append(node("strong", title, "small"), item);
+}
 function summary() {
+  showQuest($("quest"));
   $("stats").replaceChildren();
   const row = node("div", "", "row");
   row.append(
@@ -328,6 +347,10 @@ function trial(i, body) {
     result.textContent = "★ " + name + " badge earned. " + success;
     panel.querySelectorAll("button").forEach((button) => button.remove());
     panel.classList.add("won");
+    if (earned.size === 5) {
+      $("balloon").hidden = false;
+      panel.append(summitButton());
+    }
   }
   answers.forEach((answer, j) => {
     const option = node("button", answer, "option");
@@ -349,6 +372,88 @@ function trial(i, body) {
   if (earned.has(i)) reward();
   body.append(panel);
 }
+// Summit previews affect this tab only. Activity and earned milestones stay untouched.
+let weather = { season: stats.season, phase: stats.phase },
+  loading = 0;
+function summitButton() {
+  const btn = node("button", "Fly to the summit", "flight");
+  btn.onclick = summit;
+  return btn;
+}
+function summit() {
+  if (earned.size !== 5) return;
+  const panel = popup("Summit station", "Five badges · summit pass");
+  tone(1175);
+  const panorama = node("div", "", "panorama");
+  const rabbit = new Image();
+  rabbit.src = "pip.png";
+  rabbit.alt = "Pip on the summit";
+  panorama.append(rabbit);
+  const desc = node(
+    "p",
+    "Choose a season and time to look out over the valley. Your preview lasts until you reload.",
+  );
+  const form = node("form", "", "weather");
+  function picker(key, choices) {
+    const label = node("label", key === "season" ? "Season" : "Time of day");
+    const select = node("select");
+    select.name = key;
+    for (const choice of choices)
+      select.add(new Option(choice, choice, false, choice === weather[key]));
+    label.append(select);
+    form.append(label);
+    return select;
+  }
+  const season = picker("season", ["spring", "monsoon", "autumn", "winter"]);
+  const phase = picker("phase", ["dawn", "day", "dusk", "night"]);
+  function preview() {
+    panorama.style.backgroundImage =
+      "linear-gradient(" +
+      tints[phase.value] +
+      "," +
+      tints[phase.value] +
+      "),url(" +
+      season.value +
+      ".png)";
+  }
+  form.onchange = preview;
+  preview();
+  const apply = node("button", "Explore this valley");
+  const restore = node("button", "Use India time");
+  restore.type = "button";
+  restore.onclick = () => {
+    season.value = stats.season;
+    phase.value = stats.phase;
+    preview();
+    form.requestSubmit();
+  };
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const current = ++loading,
+      choice = { season: season.value, phase: phase.value };
+    const im = new Image();
+    im.src = choice.season + ".png";
+    try {
+      await im.decode();
+    } catch {
+      desc.textContent = "Couldn’t load that valley. Try another season.";
+      return;
+    }
+    if (current !== loading || !form.isConnected || !modal.open) return;
+    art.map = im;
+    weather = choice;
+    updateTime();
+    modal.close();
+    if ($("game").hidden) location.hash = "map";
+    draw();
+    camera();
+    view.focus();
+  };
+  form.append(apply, restore);
+  panel.append(panorama, desc, form);
+}
+$("balloon").onclick = summit;
+$("balloon").hidden = earned.size !== 5;
 function visit(i) {
   const s = stops[i],
     fresh = !visited.has(i);
@@ -368,7 +473,10 @@ function visit(i) {
     node("p", s.detail),
     link(s.link + " ↗", s.url, "action"),
   );
-  if (i === 6) addPRs(body, 3);
+  if (i === 6) {
+    showQuest(body);
+    addPRs(body, 3);
+  }
   if (trials[i]) trial(i, body);
   if (i === 0)
     body.append(
@@ -425,6 +533,11 @@ function bag() {
     body.append(btn);
   }
   body.append(node("strong", "Engineering badges · " + earned.size + "/5"));
+  body.append(
+    earned.size === 5
+      ? summitButton()
+      : node("small", "Earn all five to unlock the summit balloon."),
+  );
   for (const [id, challenge] of Object.entries(trials)) {
     body.append(
       node("div", (earned.has(Number(id)) ? "★ " : "☆ ") + challenge[0]),
@@ -546,7 +659,7 @@ function pathTo(tx, ty) {
   return null;
 }
 function go(x, y, i = -1) {
-  const path = pathTo(x, y);
+  const path = walkable(x, y) ? pathTo(x, y) : null;
   if (!path) {
     route = [];
     destination = -1;
@@ -582,7 +695,7 @@ function talk() {
     body.append(
       node(
         "p",
-        "I�ll follow Pip across the valley. Choose a sign, tap a doorway, or walk to a stop. You can travel anywhere from your bag.",
+        "I’ll follow Pip across the valley. Choose a sign, tap a doorway, or walk to a stop. You can travel anywhere from your bag.",
       ),
     );
     const btn = node("button", "Open bag");
@@ -686,24 +799,60 @@ function step(dt) {
 }
 function camera() {
   view.scrollLeft = (actor.x / 600) * world.clientWidth - view.clientWidth / 2;
-  signs.forEach((sign, i) => {
+  fitSigns();
+}
+function fitSigns() {
+  const left = view.scrollLeft,
+    right = left + view.clientWidth;
+  [...signs, $("balloon")].forEach((sign, i) => {
+    if (sign.hidden) return;
+    const edge = sign.offsetLeft - sign.offsetWidth / 2;
+    const clipped = edge < left || edge + sign.offsetWidth > right;
+    if (clipped && sign !== document.activeElement) {
+      sign.style.opacity = "0";
+      sign.style.pointerEvents = "none";
+      return;
+    }
+    sign.style.pointerEvents = "auto";
+    if (i === signs.length) {
+      sign.style.opacity = "1";
+      return;
+    }
     const dy = actor.y - stops[i].y + [54, 73, 73, 73, 54, 73, 54][i];
     sign.style.opacity =
       Math.abs(actor.x - stops[i].x) < 45 && dy < 25 && dy > -27 ? ".2" : "1";
   });
 }
+view.addEventListener("scroll", fitSigns, { passive: true });
+world.addEventListener("focusin", (e) => {
+  if (e.target.matches(":focus-visible")) {
+    view.scrollLeft = e.target.offsetLeft - view.clientWidth / 2;
+    fitSigns();
+  }
+});
+modal.addEventListener("close", camera);
 window.addEventListener("resize", camera);
+const tints = {
+  day: "transparent",
+  night: "#11154091",
+  dusk: "#eb602140",
+  dawn: "#ff934629",
+};
+function updateTime() {
+  const original =
+    weather.season === stats.season && weather.phase === stats.phase;
+  $("time").textContent =
+    weather.season +
+    " · " +
+    weather.phase +
+    (original ? " in India" : " preview");
+}
 function draw() {
   if (!ready) return;
   const t = reduced ? 0 : timer;
   ctx.drawImage(art.map, 0, 0);
-  const phase = stats.phase;
-  ctx.fillStyle = {
-    day: "transparent",
-    night: "#11154091",
-    dusk: "#eb602140",
-    dawn: "#ff934629",
-  }[phase];
+  const phase = weather.phase;
+  ctx.fillStyle = tints[phase];
   ctx.fillRect(0, 0, 600, 336);
   if (phase === "night") {
     ctx.fillStyle = "#fff3b2";
@@ -724,7 +873,7 @@ function draw() {
       5,
     );
   }
-  if (stats.festival)
+  if (stats.festival && weather.season === "winter")
     for (let i = 0; i < 60; i++) {
       ctx.fillStyle = ["#ff6651", "#ffe761", "#59fff9"][i % 3];
       ctx.fillRect(i * 10, 94 + (i % 5), 3, 3);
@@ -741,11 +890,11 @@ function draw() {
       ctx.fillRect(trainX + 68 + i * 8, 300, 6, 7);
     }
   }
-  if (["winter", "monsoon", "autumn"].includes(stats.season)) {
-    const rain = stats.season === "monsoon";
+  if (["winter", "monsoon", "autumn"].includes(weather.season)) {
+    const rain = weather.season === "monsoon";
     ctx.fillStyle = rain
       ? "#c4faff90"
-      : stats.season === "winter"
+      : weather.season === "winter"
         ? "#ffffffbe"
         : "#ff9042";
     for (let i = 0; i < 64; i++) {
@@ -795,7 +944,8 @@ function changeMode(list) {
     draw();
     frameId = requestAnimationFrame(frame);
   }
-  if (location.hash === "#record") $("record").scrollIntoView();
+  if (["#record", "#quest"].includes(location.hash))
+    $(location.hash.slice(1)).scrollIntoView();
   else window.scrollTo(0, 0);
 }
 $("mapTab").onclick = () => {
@@ -817,10 +967,12 @@ $("motion").onclick = () => {
 };
 const friendName = stats.friend[0].toUpperCase() + stats.friend.slice(1);
 $("portrait").src = stats.friend + ".png";
-$("time").textContent = stats.season + " · " + stats.phase + " in India";
+updateTime();
 intro(
   friendName,
-  "Tap a sign to travel. Each stop tells a story and earns a stamp.",
+  view.scrollWidth > view.clientWidth
+    ? "Swipe to explore. Tap a sign to travel and earn a stamp."
+    : "Tap a sign to travel. Each stop tells a story and earns a stamp.",
 );
 select(selected);
 summary();

@@ -55,7 +55,11 @@ def activity(now):
         }
         TOTALS
       }
-      merged:search(type:ISSUE, first:8,
+      active:search(type:ISSUE, first:1,
+        query:"author:Vedant817 is:pr is:open is:public sort:updated-desc") {
+        nodes { ... on PullRequest { title url updatedAt repository{nameWithOwner isPrivate} } }
+      }
+      merged:search(type:ISSUE, first:30,
         query:"author:Vedant817 is:pr is:public is:merged sort:updated-desc") {
         issueCount nodes { ... on PullRequest { title url mergedAt repository{nameWithOwner isPrivate} } }
       }
@@ -95,13 +99,27 @@ def activity(now):
         key=lambda p: p["date"],
         reverse=True,
     )
+    quest = next(
+        (
+            {
+                "title": pr["title"],
+                "url": pr["url"],
+                "repo": pr["repository"]["nameWithOwner"],
+                "updated": pr["updatedAt"][:10],
+            }
+            for pr in data["active"]["nodes"]
+            if pr and pr.get("repository") and not pr["repository"]["isPrivate"]
+        ),
+        None,
+    )
     return {
         "xp": xp,
         "level": 1 + xp // 250,
         "remaining": 250 - xp % 250,
         "weeks": weeks,
         "merged": data["merged"]["issueCount"],
-        "prs": prs,
+        "prs": prs[:8],
+        "quest": quest,
         "latest": latest,
         "updated": now.isoformat(timespec="minutes"),
         "through": str(today),

@@ -40,12 +40,19 @@ class RouteTests(unittest.TestCase):
             user[f"y{y}"] = {
                 "contributionCalendar": {"totalContributions": 250 if y == 2025 else 0}
             }
-        result = {"user": user, "merged": {"issueCount": 0, "nodes": []}}
+        result = {
+            "user": user,
+            "merged": {"issueCount": 0, "nodes": []},
+            "active": {"nodes": []},
+        }
         with patch.object(route, "graphql", return_value=result):
             data = route.activity(now)
             self.assertEqual((data["level"], data["remaining"]), (2, 250))
             self.assertEqual(data["weeks"][-1], 21)
             self.assertEqual(sum(data["weeks"]), sum(range(56)))
+            self.assertIsNone(data["quest"])
+            result["active"]["nodes"] = [{"repository": {"isPrivate": True}}]
+            self.assertIsNone(route.activity(now)["quest"])
             days.pop()
             with self.assertRaises(KeyError):
                 route.activity(now)

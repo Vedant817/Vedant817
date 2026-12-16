@@ -131,12 +131,15 @@ h2 {
   font-size: 14px;
 }
 #viewport {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
   position: relative;
   border: var(--edge);
   border-radius: 13px 13px 0 0;
   background: #abdcca;
-  touch-action: pan-y;
+  touch-action: pan-x pan-y pinch-zoom;
 }
 #world {
   position: relative;
@@ -338,11 +341,11 @@ dialog {
 dialog::backdrop {
   background: #181c39aa;
 }
-dialog form {
+dialog > form {
   float: right;
   margin-left: 8px;
 }
-dialog form button {
+dialog > form button {
   font-size: 26px;
   line-height: 1;
   padding: 5px 10px;
@@ -470,4 +473,87 @@ dialog .small {
 #inside > strong {
   display: block;
   margin-top: 16px;
+}
+
+#quest {
+  border-block: 2px solid #22223b35;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.quest-link {
+  display: block;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  font-size: 18px;
+  text-underline-offset: 3px;
+  flex: 1 1 250px;
+}
+.quest-link small {
+  font-weight: 450;
+}
+#balloon {
+  position: absolute;
+  top: 3%;
+  left: 46%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  padding: 3px 10px;
+  background: #fff2ba;
+}
+#balloon img {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.flight {
+  display: block;
+  margin: 12px 0;
+  background: var(--gold);
+}
+.panorama {
+  position: relative;
+  aspect-ratio: 3/1;
+  image-rendering: pixelated;
+  background-size: cover;
+  background-position: center 5%;
+  border: var(--edge);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.panorama img {
+  position: absolute;
+  bottom: 4%;
+  width: 12%;
+  left: 44%;
+}
+.weather {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.weather label {
+  font-weight: 700;
+  font-size: 15px;
+}
+.weather select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  text-transform: capitalize;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 7px;
+  background: white;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.weather button[type="button"] {
+  background: var(--paper);
+}
+.weather button {
+  background: var(--gold);
 }
