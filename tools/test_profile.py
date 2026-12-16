@@ -85,9 +85,18 @@ class RouteTests(unittest.TestCase):
                     "remaining": 250,
                     "level": 1,
                     "merged": 0,
-                    "updated": "2026-01-01T12:00",
+                    "trainer": {
+                        "Commit": 1234,
+                        "PullRequest": 100,
+                        "Issue": 50,
+                        "repos": 8,
+                        "stars": 3,
+                    },
                 },
                 compact,
             )
             ElementTree.fromstring(card)
             self.assertNotIn("hover", card)
+            self.assertIn("1,234", card)
+            self.assertEqual(card.count("TRAINER 0817"), 1)
+            self.assertNotIn(" IST", card)

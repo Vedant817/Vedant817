@@ -24,12 +24,42 @@
 
 ## <img src="assets/labels/dex.svg" width="290" alt="pokedex_entry_0817" />
 
+<details name="pokedex" open>
+<summary><kbd>01</kbd> <strong>Trainer</strong> · <code>whoami</code></summary>
+
 | <img src="assets/labels/field.svg" width="115" alt="Dex field" /> | <img src="assets/labels/entry.svg" width="80" alt="Entry" /> |
 | --- | --- |
 | <img src="assets/labels/species.svg" width="116" alt="Species" /> | Backend engineer · Distributed systems |
 | <img src="assets/labels/habitat.svg" width="116" alt="Habitat" /> | Production logs at 2 a.m. |
 | <img src="assets/labels/abilities.svg" width="116" alt="Abilities" /> | Idempotency · Bounded retries |
 | <img src="assets/labels/hidden.svg" width="116" alt="Hidden ability" /> | Spotting the missing trace |
+
+</details>
+
+<details name="pokedex">
+<summary><kbd>02</kbd> <strong>Party</strong> · <code>team --roles</code></summary>
+
+| Pokémon | On call for |
+| --- | --- |
+| Bulbasaur | Growing the Postgres schema |
+| Charmander | Keeping the build green |
+| Squirtle | Draining the Kafka backlog |
+| Pikachu | Charging the Redis cache |
+| Gengar | Hunting ghost requests in traces |
+| Eevee | Adapting agents to new tools |
+
+</details>
+
+<details name="pokedex">
+<summary><kbd>03</kbd> <strong>Moves</strong> · <code>battle.log</code></summary>
+
+**A wild timeout appeared!** Your order went through, but the receipt never arrived.
+
+- **Detect** — Check the order status before retrying.
+- **Protect** — Reuse the original idempotency key so the server can recognize the retry.
+- **Recover** — Return the saved receipt without placing a second order.
+
+</details>
 
 ## <img src="assets/labels/active.svg" width="290" alt="active_threads[]" />
 
@@ -45,6 +75,8 @@ The write succeeded. The client timed out. **Is it safe to retry?**
 
 <details>
 <summary><code>debug --verbose</code> · Preflight checks</summary>
+
+<img src="assets/labels/reliability.svg" width="680" alt="reliability = good defaults + observability + graceful failure" />
 
 | Component | First question |
 | --- | --- |
@@ -85,20 +117,12 @@ The write succeeded. The client timed out. **Is it safe to retry?**
 </details>
 
 <p align="center">
-  <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;redirect=true"><img src="assets/labels/radio.svg" align="middle" width="460" alt="Pokégear Radio · FM 817" /><br/><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;cover_image=true&amp;theme=spotify-embed&amp;mode=dark&amp;show_offline=false&amp;interchange=false&amp;profanity=true&amp;hide_remaster=true" align="middle" width="460" alt="Open the current track in Spotify" /></a>
-</p>
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/Vedant817/Vedant817/output/trainer.svg" alt="Vedant’s trainer card with commits, pull requests, issues, repositories contributed to and stars" width="300" />
+  <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;redirect=true"><img src="assets/labels/radio.svg" align="middle" width="390" alt="Pokégear Radio · FM 817" /><br/><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;cover_image=true&amp;theme=spotify-embed&amp;mode=dark&amp;show_offline=false&amp;interchange=false&amp;profanity=true&amp;hide_remaster=true" align="middle" width="390" alt="Open the current track in Spotify" /></a>
 </p>
 
 <p align="center">
 <picture>
   <source media="(max-width: 650px)" srcset="https://raw.githubusercontent.com/Vedant817/Vedant817/output/compact.svg">
-  <img src="https://raw.githubusercontent.com/Vedant817/Vedant817/output/report.svg" width="100%" alt="GitHub XP, level, public merged pull requests and eight weekly totals, oldest first.">
+  <img src="https://raw.githubusercontent.com/Vedant817/Vedant817/output/report.svg" width="100%" alt="Trainer 0817 — commits, pull requests, public merges, issues, repos, stars, level and eight weeks of XP.">
 </picture>
-</p>
-
-<p align="center">
-<img src="assets/labels/reliability.svg" width="680" alt="reliability = good defaults + observability + graceful failure" />
 </p>

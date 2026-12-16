@@ -265,43 +265,58 @@ def banner(s):
 
 
 def report(s, compact=False):
-    width = 400 if compact else 800
-    height = 382 if compact else 200
-    body = f'<rect width="{width}" height="{height}" rx="12" fill="#22223b"/>'
+    width, height = (400, 318) if compact else (800, 178)
+    body = f'<rect width="{width}" height="{height}" rx="12" fill="#202840"/>'
+    gold, mint = "#ffcd61", "#74e3b1"
 
-    def label(x, y, value, size=18, fill="#fff5ce", pixel=False):
+    def label(x, y, value, size=16, fill="#fff5ce", pixel=False, anchor="middle"):
         face = "pixel" if pixel else ""
-        return f'<text class="{face}" x="{x}" y="{y}" font-size="{size}" style="fill:{fill}">{value}</text>'
+        return f'<text class="{face}" x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" style="fill:{fill}">{value}</text>'
 
-    body += label(22, 42, f"LV {s['level']}", 21, "#ffcd61", True)
-    body += label(190, 42, f"{s['xp']:,} XP", 22)
-    body += '<rect x="22" y="61" width="350" height="16" fill="#464865"/>'
-    body += f'<rect x="22" y="61" width="{350 * (s["xp"] % 250) / 250}" height="16" fill="#74e3b1"/>'
-    body += label(22, 105, f"{s['remaining']} XP to level {s['level'] + 1}")
-    body += label(22, 140, f"{s['merged']:,} public PRs merged", 20)
-    body += label(
-        22,
-        174,
-        s["updated"][:10] + "  /  " + s["updated"][11:16] + " IST",
-        16,
-        "#b7caec",
-    )
+    body += label(18, 29, "TRAINER 0817", 15, pixel=True, anchor="start")
+    body += label(380, 29, f"LV {s['level']}", 15, gold, True, "end")
+    body += '<path d="M18 42H382" stroke="#ef5047" stroke-width="3"/>'
+    trainer = s["trainer"]
+    metrics = [
+        ("Commits", trainer["Commit"]),
+        ("PRs opened", trainer["PullRequest"]),
+        ("Public merges", s["merged"]),
+        ("Issues", trainer["Issue"]),
+        ("Repos · 1 yr", trainer["repos"]),
+        ("Public stars", trainer["stars"]),
+    ]
+    for i, (name, value) in enumerate(metrics):
+        x, y = 74 + (i % 3) * 126, 73 + (i // 3) * 56
+        body += label(x, y, f"{value:,}", 15, gold, True)
+        body += label(x, y + 21, name)
+
+    if compact:
+        body += '<path d="M18 163H382" stroke="#465173" stroke-width="2"/>'
+    else:
+        body += '<path d="M400 16V162" stroke="#465173" stroke-width="2"/>'
     body += (
-        f'<g transform="translate({0 if compact else 397} {182 if compact else 0})">'
+        f'<g transform="translate({0 if compact else 400} {158 if compact else 8})">'
     )
-    body += label(22, 40, "Last 7 days", 19)
-    body += label(206, 40, f"{s['weeks'][-1]} XP", 18, "#ffcd61", True)
+    body += label(18, 25, f"{s['xp']:,} XP", 18, mint, anchor="start")
+    body += label(382, 25, f"{s['remaining']} XP to next level", anchor="end")
+    body += '<rect x="18" y="35" width="364" height="9" fill="#464865"/>'
+    body += f'<rect x="18" y="35" width="{364 * (s["xp"] % 250) / 250}" height="9" fill="{mint}"/>'
+    body += label(18, 67, "Weekly XP", anchor="start")
+    body += label(382, 67, "Last 7 days", 15, gold, anchor="end")
+    peak = max(1, max(s["weeks"]))
     for i, value in enumerate(s["weeks"]):
-        x = 22 + i * 45
-        h = round(88 * value / max(1, max(s["weeks"])))
-        color = "#ffcd61" if i == 7 else "#74e3b1"
-        body += f'<rect x="{x}" y="{150 - h}" width="31" height="{h}" fill="{color}"/>'
-        body += label(x, 175, value, 15)
+        x = 39 + i * 46
+        h = round(46 * value / peak)
+        color = gold if i == len(s["weeks"]) - 1 else mint
+        body += (
+            f'<rect x="{x - 15}" y="{121 - h}" width="30" height="{h}" fill="{color}"/>'
+        )
+        body += label(x, 142, value, 15, color)
     return svg(width, height, body + "</g>")
 
 
 def trainer_card(s):
-    body = '<rect width="400" height="275" fill="#202840" rx="10"/>'
+    body = '<rect width="100%" height="100%" fill="#202840" rx="10"/>'
     body += '<path d="M0 48H400" stroke="#f15a4a" stroke-width="5"/>'
     body += '<text class="pixel" x="18" y="32" font-size="15">TRAINER No. 0817</text>'
     rows = [
@@ -315,8 +330,7 @@ def trainer_card(s):
         y = 82 + i * 36
         body += f'<text x="18" y="{y}" font-size="19">{label}</text>'
         body += f'<text class="pixel" x="382" y="{y}" text-anchor="end" font-size="15" style="fill:#ffd457">{s["trainer"][key]:,}</text>'
-    body += f'<text x="18" y="258" font-size="15">Contributions since 2015 · {s["through"]}</text>'
-    return svg(400, 275, body)
+    return svg(400, 246, body)
 
 
 def build():
