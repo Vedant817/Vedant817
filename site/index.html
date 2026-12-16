@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f9efd4" />
+  <title>Route 817 • Vedant Mahajan</title>
+  <link rel="icon" href="pip.png" />
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <a class="brand" href="./"
+      ><img width="32" src="pip.png" alt="" />Route 817</a
+    >
+    <nav aria-label="View">
+      <button id="mapTab" aria-pressed="true">Explore</button
+      ><button id="listTab" aria-pressed="false">Portfolio</button>
+    </nav>
+    <div class="tools">
+      <button
+        id="music"
+        aria-pressed="false"
+        aria-label="Sound"
+        title="Music and effects"
+      >
+        ♫</button
+      ><button id="pack">Bag <span id="count">0/7</span></button>
+    </div>
+  </header>
+  <main>
+    <section id="game" aria-label="Explore the valley">
+      <div class="intro">
+        <h1>Vedant Mahajan</h1>
+        <span>Backend engineer</span><span id="time"></span>
+      </div>
+      <div
+        id="viewport"
+        tabindex="0"
+        aria-label="Walk with arrow keys or WASD. Press Enter or Space near a building. Select a sign to travel there."
+      >
+        <div id="world">
+          <canvas width="600" height="336" aria-hidden="true"></canvas>
+          <div id="signs"></div>
+        </div>
+      </div>
+      <div class="guide">
+        <img id="portrait" width="44" height="40" src="sprig.png" alt="" />
+        <div>
+          <strong id="speaker">Valley guide</strong>
+          <p id="message" role="status">
+            Select a sign to visit a stop. Walk up to a door to talk.
+          </p>
+        </div>
+        <button id="talk">Talk</button>
+      </div>
+      <div class="keys">
+        <span><kbd>W A S D</kbd> or arrows to walk</span
+        ><span><kbd>Enter</kbd> to talk</span><span><kbd>B</kbd> bag</span
+        ><span><kbd>Esc</kbd> back</span
+        ><button id="motion" aria-pressed="false">Reduce motion</button>
+      </div>
+      <div class="mobile">
+        <button id="prev" aria-label="Previous stop">◀</button
+        ><button id="jump">Visit next stop</button
+        ><button id="next" aria-label="Next stop">▶</button>
+      </div>
+    </section>
+    <section id="portfolio" hidden>
+      <h1>Vedant Mahajan</h1>
+      <p>
+        I build backends, queues and tools for developers. Here’s where I’ve put
+        them to work.
+      </p>
+      <div id="projects"></div>
+    </section>
+    <section id="record" aria-label="GitHub activity">
+      <h2>Training log</h2>
+      <div id="stats">Loading public activity…</div>
+      <div id="history"></div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/Vedant817">GitHub</a
+    ><a href="https://vedantmahajan.vercel.app/">Website</a
+    ><a href="https://www.linkedin.com/in/vedant-mahajan-051b66170/">LinkedIn</a
+    ><a href="mailto:vedantmahajan271@gmail.com">Email</a>
+  </footer>
+  <dialog aria-labelledby="title">
+    <form method="dialog">
+      <button aria-label="Close" title="Close">×</button>
+    </form>
+    <div id="inside"></div>
+  </dialog>
+  <noscript
+    >Exploration requires JavaScript.
+    <a href="https://github.com/Vedant817">Read Vedant’s profile</a>.</noscript
+  >
+  <script src="activity.js"></script>
+  <script src="game.js"></script>
+</html>

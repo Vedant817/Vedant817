@@ -1,0 +1,73 @@
+import unittest
+from datetime import datetime, timedelta
+from xml.etree import ElementTree
+from unittest.mock import patch
+import profile as route
+
+
+class RouteTests(unittest.TestCase):
+    def test_calendar(self):
+        date = datetime(2026, 12, 31, 19, tzinfo=route.UTC)
+        self.assertTrue(route.world(date)["festival"])
+        self.assertEqual(route.world(date)["phase"], "night")
+        self.assertEqual(route.world(date.replace(month=7, day=4))["season"], "monsoon")
+        for hour, phase in [(6, "dawn"), (9, "day"), (17, "dusk"), (20, "night")]:
+            self.assertEqual(
+                route.world(date.replace(hour=hour, tzinfo=route.IST))["phase"], phase
+            )
+        visitors = [route.world(date + timedelta(days=i))["friend"] for i in range(17)]
+        self.assertEqual(visitors.count("nova"), 1)
+        self.assertEqual(len(set(visitors)), 4)
+
+    def test_calendar_rollover_and_level(self):
+        now = datetime(2026, 1, 1, 1, tzinfo=route.IST)
+        days = [
+            {
+                "date": str((now.astimezone(route.UTC) - timedelta(days=i)).date()),
+                "contributionCount": i,
+            }
+            for i in range(56)
+        ]
+        user = {
+            "repositories": {
+                "nodes": [dict(name="project", isArchived=False, pushedAt="today")]
+            },
+            "contributionsCollection": {
+                "contributionCalendar": {"weeks": [{"contributionDays": days}]}
+            },
+        }
+        for y in range(2015, 2026):
+            user[f"y{y}"] = {
+                "contributionCalendar": {"totalContributions": 250 if y == 2025 else 0}
+            }
+        result = {"user": user, "merged": {"issueCount": 0, "nodes": []}}
+        with patch.object(route, "graphql", return_value=result):
+            data = route.activity(now)
+            self.assertEqual((data["level"], data["remaining"]), (2, 250))
+            self.assertEqual(data["weeks"][-1], 21)
+            self.assertEqual(sum(data["weeks"]), sum(range(56)))
+            days.pop()
+            with self.assertRaises(KeyError):
+                route.activity(now)
+
+    def test_static_artifacts(self):
+        for month in (1, 4, 7, 10):
+            state = route.world(datetime(2026, month, 25, 22, tzinfo=route.IST))
+            art = route.banner(state)
+            ElementTree.fromstring(art)
+            self.assertIn("prefers-reduced-motion", art)
+            self.assertNotIn("https:", art)
+        for compact in (True, False):
+            card = route.report(
+                dict(
+                    weeks=[0] * 8,
+                    xp=0,
+                    remaining=250,
+                    level=1,
+                    merged=0,
+                    updated="2026-01-01T12:00",
+                ),
+                compact,
+            )
+            ElementTree.fromstring(card)
+            self.assertNotIn("hover", card)

@@ -1,0 +1,277 @@
+"""Build the public map, data and field report. No dependency beyond Python 3.11."""
+
+from base64 import b64encode
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from xml.etree import ElementTree
+import json
+import os
+import shutil
+import subprocess
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+IST = timezone(timedelta(hours=5, minutes=30))
+UTC = timezone.utc
+
+
+def graphql(query):
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            json.dumps({"query": query}).encode(),
+            {"Authorization": "Bearer " + token, "User-Agent": "route-817"},
+        )
+        with urllib.request.urlopen(req, timeout=40) as response:
+            result = json.load(response)
+    else:
+        result = json.loads(
+            subprocess.check_output(["gh", "api", "graphql", "-f", "query=" + query])
+        )
+    if result.get("errors"):
+        raise RuntimeError(result["errors"])
+    return result["data"]
+
+
+def activity(now):
+    today = now.astimezone(UTC).date()
+    years = range(2015, today.year + 1)
+    totals = " ".join(
+        f'y{year}:contributionsCollection(from:"{year}-01-01T00:00:00Z",'
+        f'to:"{min(str(today), str(year) + "-12-31")}T23:59:59Z")'
+        "{contributionCalendar{totalContributions}}"
+        for year in years
+    )
+    start = today - timedelta(days=55)
+    data = graphql(
+        """
+    query {
+      user(login:"Vedant817") {
+        repositories(first:10,privacy:PUBLIC,isFork:false,ownerAffiliations:OWNER,
+          orderBy:{field:PUSHED_AT,direction:DESC}) { nodes {name url isArchived pushedAt} }
+        contributionsCollection(from:"STARTT00:00:00Z",to:"ENDT23:59:59Z") {
+          contributionCalendar { weeks { contributionDays { date contributionCount } } }
+        }
+        TOTALS
+      }
+      merged:search(type:ISSUE, first:8,
+        query:"author:Vedant817 is:pr is:public is:merged sort:updated-desc") {
+        issueCount nodes { ... on PullRequest { title url mergedAt repository{nameWithOwner isPrivate} } }
+      }
+    }""".replace("START", str(start))
+        .replace("END", str(today))
+        .replace("TOTALS", totals)
+    )
+    user = data["user"]
+    xp = sum(
+        user[f"y{year}"]["contributionCalendar"]["totalContributions"] for year in years
+    )
+    days = {
+        d["date"]: d["contributionCount"]
+        for week in user["contributionsCollection"]["contributionCalendar"]["weeks"]
+        for d in week["contributionDays"]
+    }
+    weeks = [
+        sum(days[str(start + timedelta(days=i + j))] for j in range(7))
+        for i in range(0, 56, 7)
+    ]
+    latest = next(
+        repo
+        for repo in user["repositories"]["nodes"]
+        if repo["name"] != "Vedant817" and not repo["isArchived"] and repo["pushedAt"]
+    )
+    prs = sorted(
+        [
+            dict(
+                title=p["title"],
+                url=p["url"],
+                repo=p["repository"]["nameWithOwner"],
+                date=p["mergedAt"][:10],
+            )
+            for p in data["merged"]["nodes"]
+            if p.get("mergedAt") and not p["repository"]["isPrivate"]
+        ],
+        key=lambda p: p["date"],
+        reverse=True,
+    )
+    return dict(
+        xp=xp,
+        level=1 + xp // 250,
+        remaining=250 - xp % 250,
+        weeks=weeks,
+        merged=data["merged"]["issueCount"],
+        prs=prs,
+        latest=latest,
+        updated=now.isoformat(timespec="minutes"),
+        through=str(today),
+    )
+
+
+def world(now):
+    local = now.astimezone(IST)
+    season = (
+        "winter"
+        if local.month in (12, 1, 2)
+        else "spring"
+        if local.month < 6
+        else "monsoon"
+        if local.month < 10
+        else "autumn"
+    )
+    hour = local.hour
+    phase = (
+        "night"
+        if hour < 6 or hour >= 20
+        else "dawn"
+        if hour < 9
+        else "day"
+        if hour < 17
+        else "dusk"
+    )
+    day = local.date().toordinal()
+    friend = "nova" if day % 17 == 0 else ["sprig", "plum", "ember"][day % 3]
+    festival = (
+        local.month == 12 and local.day >= 20 or local.month == 1 and local.day <= 2
+    )
+    return dict(season=season, phase=phase, friend=friend, festival=festival)
+
+
+def embed(name):
+    return b64encode((SITE / name).read_bytes()).decode()
+
+
+def picture(name, x, y, w, h, css=""):
+    return (
+        f'<image class="{css}" x="{x}" y="{y}" width="{w}" height="{h}" '
+        f'href="data:image/png;base64,{embed(name + ".png")}"/>'
+    )
+
+
+def svg(w, h, content, style=""):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+<style>
+@font-face{{font-family:Pixel;src:url(data:font/woff2;base64,{embed("pixel.woff2")}) format('woff2')}}
+text{{font-family:Arial,sans-serif;fill:#fff5ce}}.pixel{{font-family:Pixel,monospace}}
+image{{image-rendering:pixelated}}{style}
+</style>{content}</svg>"""
+
+
+def banner(s):
+    tint, opacity = {
+        "night": ("#131847", 0.58),
+        "dusk": ("#db5526", 0.26),
+        "dawn": ("#ff9651", 0.18),
+        "day": ("#ffffff", 0),
+    }[s["phase"]]
+    scene = picture(s["season"], 0, 0, 600, 336)
+    scene += f'<rect width="600" height="336" fill="{tint}" opacity="{opacity}"/>'
+    if s["phase"] == "night":
+        scene += "".join(
+            f'<rect x="{x}" y="{y}" width="6" height="6" fill="#ffdb70"/>'
+            for x, y in [
+                (56, 157),
+                (87, 157),
+                (201, 136),
+                (403, 147),
+                (530, 157),
+                (340, 250),
+                (110, 261),
+                (500, 262),
+            ]
+        )
+    if s["festival"]:
+        scene += "".join(
+            f'<circle cx="{x}" cy="{96 + x % 7}" r="2" fill="{c}"/>'
+            for x, c in zip(range(5, 600, 10), ["#ff6a58", "#ffdb65", "#7dfff7"] * 20)
+        )
+    scene += picture("train", 0, 288, 66, 24, "train")
+    scene += '<ellipse cx="274" cy="211" rx="19" ry="4" fill="#342642" opacity=".35"/>'
+    scene += picture("pip", 259, 177, 30, 34, "pip") + picture(
+        s["friend"], 297, 191, 22, 20, "pal"
+    )
+    scene += """<path fill="#22223b" d="M106 10H494V16H500V82H494V88H106V82H100V16H106Z"/>
+    <rect x="106" y="16" width="388" height="66" fill="none" stroke="#ffcb62" stroke-width="2"/>
+    <text class="pixel" x="300" y="60" font-size="31" text-anchor="middle">VEDANT817</text>"""
+    scene += "".join(
+        f'<path fill="#ffc852" d="M{x} 35l3 9 8 3-8 3-3 9-3-9-8-3 8-3Z"/>'
+        for x in (135, 465)
+    )
+    return svg(
+        600,
+        336,
+        scene,
+        """
+.train{transform:translateX(147px)}
+@media (prefers-reduced-motion:no-preference){
+.train{animation:ride 22s linear -10s infinite}
+.pal{animation:hop 4s steps(3) infinite}
+@keyframes ride{from{transform:translateX(610px)}to{transform:translateX(-80px)}}
+@keyframes hop{0%,78%,100%{transform:none}88%{transform:translateY(-5px)}}
+}""",
+    )
+
+
+def report(s, compact=False):
+    width = 400 if compact else 800
+    height = 382 if compact else 200
+    body = f'<rect width="{width}" height="{height}" rx="12" fill="#22223b"/>'
+
+    def label(x, y, value, size=18, fill="#fff5ce", pixel=False):
+        face = "pixel" if pixel else ""
+        return f'<text class="{face}" x="{x}" y="{y}" font-size="{size}" style="fill:{fill}">{value}</text>'
+
+    body += label(22, 42, f"LV {s['level']}", 21, "#ffcd61", True)
+    body += label(190, 42, f"{s['xp']:,} XP", 22)
+    body += '<rect x="22" y="61" width="350" height="16" fill="#464865"/>'
+    body += f'<rect x="22" y="61" width="{350 * (s["xp"] % 250) / 250}" height="16" fill="#74e3b1"/>'
+    body += label(22, 105, f"{s['remaining']} XP to level {s['level'] + 1}")
+    body += label(22, 140, f"{s['merged']:,} public PRs merged", 20)
+    body += label(
+        22,
+        174,
+        s["updated"][:10] + "  /  " + s["updated"][11:16] + " IST",
+        16,
+        "#b7caec",
+    )
+    body += (
+        f'<g transform="translate({0 if compact else 397} {182 if compact else 0})">'
+    )
+    body += label(22, 40, "Last 7 days", 19)
+    body += label(206, 40, f"{s['weeks'][-1]} XP", 18, "#ffcd61", True)
+    for i, value in enumerate(s["weeks"]):
+        x = 22 + i * 45
+        h = round(88 * value / max(1, max(s["weeks"])))
+        color = "#ffcd61" if i == 7 else "#74e3b1"
+        body += f'<rect x="{x}" y="{150 - h}" width="31" height="{h}" fill="{color}"/>'
+        body += label(x, 175, value, 15)
+    return svg(width, height, body + "</g>")
+
+
+def build():
+    now = datetime.now(IST)
+    s = {**activity(now), **world(now)}
+    dist = ROOT / "dist"
+    dist.mkdir(exist_ok=True)
+    for path in SITE.iterdir():
+        if path.suffix in (".html", ".css", ".js", ".woff2", ".png", ".txt"):
+            shutil.copyfile(path, dist / path.name)
+    (dist / "activity.json").write_text(json.dumps(s, indent=2), encoding="utf-8")
+    (dist / "activity.js").write_text(
+        "window.activity=" + json.dumps(s) + ";", encoding="utf-8"
+    )
+    for name, content in [
+        ("valley", banner(s)),
+        ("report", report(s)),
+        ("compact", report(s, True)),
+    ]:
+        ElementTree.fromstring(content)
+        (dist / f"{name}.svg").write_text(content, encoding="utf-8")
+    print(
+        s["season"], s["phase"], s["xp"], s["weeks"], s["merged"], s["latest"]["name"]
+    )
+
+
+if __name__ == "__main__":
+    build()
