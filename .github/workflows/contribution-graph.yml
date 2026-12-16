@@ -35,9 +35,9 @@ jobs:
         run: |
           git fetch --depth=1 origin output
           git worktree add --detach ../images FETCH_HEAD
-          cp dist/{valley,report,compact}.svg ../images/
+          cp dist/{valley,report,compact,trainer}.svg ../images/
           cd ../images
-          git add valley.svg report.svg compact.svg
+          git add valley.svg report.svg compact.svg trainer.svg
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh Route 817"
             git push origin HEAD:output

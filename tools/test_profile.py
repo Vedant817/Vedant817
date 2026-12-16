@@ -29,6 +29,11 @@ class RouteTests(unittest.TestCase):
             for i in range(56)
         ]
         user = {
+            "owned": {
+                "nodes": [{"stargazerCount": 4}],
+                "pageInfo": {"hasNextPage": False},
+            },
+            "contributions": {"repositoryContributions": {"totalCount": 7}},
             "repositories": {
                 "nodes": [{"name": "project", "isArchived": False, "pushedAt": "today"}]
             },
@@ -38,7 +43,10 @@ class RouteTests(unittest.TestCase):
         }
         for y in range(2015, 2026):
             user[f"y{y}"] = {
-                "contributionCalendar": {"totalContributions": 250 if y == 2025 else 0}
+                "totalCommitContributions": 3,
+                "totalPullRequestContributions": 1,
+                "totalIssueContributions": 2,
+                "contributionCalendar": {"totalContributions": 250 if y == 2025 else 0},
             }
         result = {
             "user": user,
@@ -47,6 +55,11 @@ class RouteTests(unittest.TestCase):
         }
         with patch.object(route, "graphql", return_value=result):
             data = route.activity(now)
+            self.assertEqual(
+                data["trainer"],
+                {"Commit": 33, "PullRequest": 11, "Issue": 22, "repos": 7, "stars": 4},
+            )
+            ElementTree.fromstring(route.trainer_card(data))
             self.assertEqual((data["level"], data["remaining"]), (2, 250))
             self.assertEqual(data["weeks"][-1], 21)
             self.assertEqual(sum(data["weeks"]), sum(range(56)))

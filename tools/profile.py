@@ -40,7 +40,7 @@ def activity(now):
     totals = " ".join(
         f'y{year}:contributionsCollection(from:"{year}-01-01T00:00:00Z",'
         f'to:"{min(str(today), str(year) + "-12-31")}T23:59:59Z")'
-        "{contributionCalendar{totalContributions}}"
+        "{totalCommitContributions totalPullRequestContributions totalIssueContributions contributionCalendar{totalContributions}}"
         for year in years
     )
     start = today - timedelta(days=55)
@@ -48,6 +48,10 @@ def activity(now):
         """
     query {
       user(login:"Vedant817") {
+        contributions:contributionsCollection { repositoryContributions { totalCount } }
+        owned:repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER) {
+          nodes {stargazerCount} pageInfo {hasNextPage endCursor}
+        }
         repositories(first:10,privacy:PUBLIC,isFork:false,ownerAffiliations:OWNER,
           orderBy:{field:PUSHED_AT,direction:DESC}) { nodes {name url isArchived pushedAt} }
         contributionsCollection(from:"STARTT00:00:00Z",to:"ENDT23:59:59Z") {
@@ -68,6 +72,22 @@ def activity(now):
         .replace("TOTALS", totals)
     )
     user = data["user"]
+    owned = user["owned"]
+    stars = 0
+    while True:
+        stars += sum(repo["stargazerCount"] for repo in owned["nodes"])
+        if not owned["pageInfo"]["hasNextPage"]:
+            break
+        cursor = json.dumps(owned["pageInfo"]["endCursor"])
+        owned = graphql(
+            'query { user(login:"Vedant817"){ repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,after:'
+            + cursor
+            + ") { nodes {stargazerCount} pageInfo {hasNextPage endCursor} } } }"
+        )["user"]["repositories"]
+    totals_by_kind = {
+        kind: sum(user[f"y{year}"][f"total{kind}Contributions"] for year in years)
+        for kind in ("Commit", "PullRequest", "Issue")
+    }
     xp = sum(
         user[f"y{year}"]["contributionCalendar"]["totalContributions"] for year in years
     )
@@ -114,6 +134,11 @@ def activity(now):
     )
     return {
         "xp": xp,
+        "trainer": {
+            **totals_by_kind,
+            "stars": stars,
+            "repos": user["contributions"]["repositoryContributions"]["totalCount"],
+        },
         "level": 1 + xp // 250,
         "remaining": 250 - xp % 250,
         "weeks": weeks,
@@ -275,6 +300,25 @@ def report(s, compact=False):
     return svg(width, height, body + "</g>")
 
 
+def trainer_card(s):
+    body = '<rect width="400" height="275" fill="#202840" rx="10"/>'
+    body += '<path d="M0 48H400" stroke="#f15a4a" stroke-width="5"/>'
+    body += '<text class="pixel" x="18" y="32" font-size="15">TRAINER No. 0817</text>'
+    rows = [
+        ("Commits", "Commit"),
+        ("Pull requests", "PullRequest"),
+        ("Issues", "Issue"),
+        ("Repos contributed to · 1 year", "repos"),
+        ("Stars on public repos", "stars"),
+    ]
+    for i, (label, key) in enumerate(rows):
+        y = 82 + i * 36
+        body += f'<text x="18" y="{y}" font-size="19">{label}</text>'
+        body += f'<text class="pixel" x="382" y="{y}" text-anchor="end" font-size="15" style="fill:#ffd457">{s["trainer"][key]:,}</text>'
+    body += f'<text x="18" y="258" font-size="15">Contributions since 2015 · {s["through"]}</text>'
+    return svg(400, 275, body)
+
+
 def build():
     now = datetime.now(IST)
     s = {**activity(now), **world(now)}
@@ -289,6 +333,7 @@ def build():
     )
     for name, content in [
         ("valley", banner(s)),
+        ("trainer", trainer_card(s)),
         ("report", report(s)),
         ("compact", report(s, True)),
     ]:
