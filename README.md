@@ -1,97 +1,170 @@
-<a href="https://vedant817.github.io/Vedant817/"><img src="https://raw.githubusercontent.com/Vedant817/Vedant817/output/valley.svg" width="100%" alt="Play Route 817. Guide Pip the rabbit across the bridge to seven stops in Vedant’s valley."></a>
-
 <div align="center">
 
-**[▶ Play Route 817](https://vedant817.github.io/Vedant817/)　·　[Browse projects](https://vedant817.github.io/Vedant817/#portfolio)　·　[Recent merges](https://vedant817.github.io/Vedant817/#record)**
+<h1><img src="assets/labels/name.svg" width="620" alt="Vedant Mahajan" /></h1>
+
+**Backend Systems · Distributed Systems · Cloud Infrastructure · AI Agents**
+
+I compile messy product ideas into APIs, workers, queues, and deployable systems —
+with boring reliability, observable failure modes, and architecture another engineer can debug.
+
+[![Portfolio](https://img.shields.io/badge/portfolio-0b1220?style=flat&logo=vercel&logoColor=white)](https://vedantmahajan.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/linkedin-0a66c2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vedant-mahajan-051b66170/)
+[![Email](https://img.shields.io/badge/email-1f6feb?style=flat&logo=gmail&logoColor=white)](mailto:vedantmahajan271@gmail.com)
+[![LeetCode](https://img.shields.io/badge/leetcode-FFA116?style=flat&logo=leetcode&logoColor=black)](https://leetcode.com/u/Vedant817/)
 
 </div>
 
-# Hi, I’m Vedant Mahajan
+<div align="center">
 
-I build backend systems and tools for developers. My favorite question comes just after a demo works.
+<img src="bunny_cropped.png" alt="Pixel art bunny mascot" width="150" />
 
-**What happens if the worker dies after it writes to the database but before it acknowledges the message?**
+<img src="assets/sprites/1.gif" alt="Animated Bulbasaur — data and Postgres" width="64" />&nbsp;<img src="assets/sprites/4.gif" alt="Animated Charmander — deploys and CI/CD" width="64" />&nbsp;<img src="assets/sprites/7.gif" alt="Animated Squirtle — queues and Kafka" width="64" /> <img src="assets/sprites/25.gif" alt="Animated Pikachu — caches and Redis" width="64" />&nbsp;<img src="assets/sprites/94.gif" alt="Animated Gengar — observability, logs and traces" width="64" />&nbsp;<img src="assets/sprites/133.gif" alt="Animated Eevee — AI agents, evolves to any workflow" width="64" />
 
-That’s usually where I start drawing boxes, reading logs, and making the same request twice.
+<sub>Bulbasaur · data　 Charmander · deploys　 Squirtle · queues<br/>Pikachu · cache　 Gengar · traces　 Eevee · agents</sub>
 
-## Choose a stop
+<p><code>backend systems / queues / caches / logs / deploys</code></p>
 
-Pip, my day-one bunny mascot, is waiting on the bridge. Tap a sign or walk with **WASD** or the **arrow keys**. Press **Enter** to talk and **B** to open your bag. Collect seven stamps to meet a rare companion. Earn five engineering badges to unlock the summit balloon and choose your own season and time of day.
+<sub><code>mode: curious systems gremlin · logs before vibes · retries with budgets · ship, observe, tighten</code></sub>
 
-Prefer to stay here? Open a field note below.
+</div>
 
-<details>
-<summary><strong>API lab</strong> · Two riders accept the same job</summary>
+## <img src="assets/labels/dex.svg" width="390" alt="pokedex_entry_0817" />
 
-Who gets the assignment? My [Go dispatch service](https://github.com/Vedant817/swiggy-dispatch-copilot) handles concurrent claims and idempotent requests. The AI planner can propose a change. The service owns the decision.
+| Dex field | Entry |
+| --- | --- |
+| **Species** | Backend Engineer — Systems sub-type |
+| **Category** | Distributed systems Pokémon |
+| **Habitat** | Production logs, queues and deploys, around 2:00am |
+| **Abilities** | Idempotency · Retry-with-budget · Graceful degradation |
+| **Hidden ability** | Observability — sees the invisible failure |
 
-**In the bag**　Go · HTTP · concurrency · idempotency
+## <img src="assets/labels/whoami.svg" width="390" alt="whoami --engineering" />
 
-</details>
+I work on the parts of software that keep running after the happy-path demo ends: API boundaries, worker queues, cache strategy, schema design, background jobs, deployment scripts, logs, and failure paths.
 
-<details>
-<summary><strong>Station</strong> · A message arrives twice</summary>
+Current direction: Backend engineering with Java/Spring Boot, Node.js/TypeScript, Python, PostgreSQL, Redis, messaging systems, Docker/Kubernetes, and practical AI-agent workflows.
 
-Follow an email notification from the [producer](https://github.com/Vedant817/RabbitMQ-Notification-Service/blob/master/src/producer.ts) to the [consumer](https://github.com/Vedant817/RabbitMQ-Notification-Service/blob/master/src/consumer.ts). Find the acknowledgement, then imagine the process dying one line earlier. That little gap is why I care about duplicate delivery.
+```text
+mental model: product flow -> API contract
+  -> data model -> failure modes
+  -> observability -> deploy
+```
 
-**In the bag**　TypeScript · RabbitMQ · workers
+## <img src="assets/labels/active.svg" width="390" alt="active_threads[]" />
 
-</details>
+- `[services]` Designing production-oriented backends with explicit contracts and boringly reliable APIs.
+- `[distributed]` Studying retries, idempotency, queues, caching, consistency, and the failure modes between them.
+- `[runtime]` Going deeper with Kafka/RabbitMQ, Redis, Kubernetes, observability, and secure cloud deployment.
+- `[agents]` Building retrieval workflows and developer tools that automate real engineering work.
 
-<details>
-<summary><strong>Sync tower</strong> · Two devices edit the same note</summary>
+## <img src="assets/labels/rules.svg" width="390" alt="operating_principles.yaml" />
 
-[Sealed Sync](https://github.com/Vedant817/obsisync) pairs an Obsidian plugin with an API. Edits travel between devices while the server handles ciphertext. The interesting design question is how much the server needs to know to do its job.
+```text
+build → observe → break → debug → improve → automate
+```
 
-**In the bag**　TypeScript · synchronization · end-to-end encryption
+- `workflow: real` — wire the actual path instead of hardcoding the demo.
+- `failure_mode: expected` — budget retries, set timeouts, degrade gracefully, and leave useful logs.
+- `complexity_budget: guarded` — keep the architecture legible before making it clever.
+- `non_functionals: first_class` — security, reliability, and observability ship with the feature.
+- `done: verified` — evidence before victory laps.
 
-</details>
+## <img src="assets/labels/trace.svg" width="390" alt="request_path.trace" />
 
-<details>
-<summary><strong>Archive</strong> · What happens after SET?</summary>
+<p align="center">
+  <img src="assets/sprites/172.gif" width="64" alt="Pichu" />　→　
+  <img src="assets/sprites/25.gif" width="64" alt="Pikachu" />　→　
+  <img src="assets/sprites/26.gif" width="64" alt="Raichu" />
+  <br/><strong>Idea　→　API contract　→　Distributed system</strong>
+</p>
 
-I built a [Redis-like database in TypeScript](https://github.com/Vedant817/Redis-Architecture) to understand what sits behind a tiny command. Start with the parser and follow the write into memory, then look at what survives a restart.
+```text
+request -> auth -> validate
+  -> queue/cache -> db -> emit event
+  -> trace/log/metric
+```
 
-**In the bag**　RESP · persistence · replication
+| If the system has... | I start asking about... |
+| --- | --- |
+| APIs | contracts, validation, idempotency, versioning, rate limits |
+| Queues | retries, ordering, poison messages, replay, duplicate handling |
+| Databases | indexes, transactions, migrations, connection pools, slow queries |
+| Caches | invalidation, TTLs, stampedes, consistency, fallback paths |
+| Deployments | health checks, rollbacks, config, secrets, observability |
 
-</details>
+## <img src="assets/labels/tools.svg" width="390" alt="toolchain.lock" />
 
-<details>
-<summary><strong>Workshop</strong> · Two coding agents, one repository</summary>
+**Backend**
 
-[Vesper](https://github.com/Vedant817/vesper-grok-bot-bridge) connects Grok Bot to native coding agents. Separate Git worktrees keep edits apart. Persistent sessions make it possible to come back and check what actually finished.
+![Backend](https://skillicons.dev/icons?i=java,spring,nodejs,ts,python,fastapi,express&perline=7)
 
-**In the bag**　MCP · Git worktrees · agent orchestration
+Java · Spring Boot · Node.js · TypeScript · Python · FastAPI · Express.js · REST APIs
 
-</details>
+**Data + Messaging**
 
-## Battle history
+![Data](https://skillicons.dev/icons?i=postgres,mysql,redis,kafka,mongodb&perline=7)
 
-- **A scan could run indefinitely.** I added 30-minute task timeouts to six Python flows in [Kestra Blueprints #5145](https://github.com/kestra-io/blueprints/pull/5145).
-- **A filtered list used offset pagination.** I switched it to keyset pagination in [SelfGraph #1430](https://github.com/hydra-db/selfgraph/pull/1430).
+PostgreSQL · MySQL · Redis · Kafka · RabbitMQ · MongoDB · database design
 
-[See the open quest](https://vedant817.github.io/Vedant817/#quest) · [Read the latest entries in the post office](https://vedant817.github.io/Vedant817/#record) · [All public merges](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AVedant817+is%3Apublic)
+**Infra + Cloud**
 
-## Training log
+![Infra](https://skillicons.dev/icons?i=docker,kubernetes,nginx,githubactions,aws,vercel,linux&perline=7)
+
+Docker · Kubernetes · Nginx · GitHub Actions · AWS · Vercel · Linux
+
+**Engineering interests:** distributed systems · system design · observability · reliability engineering · event-driven architecture · AI agents · developer experience
+
+## <img src="assets/labels/shipped.svg" width="390" alt="shipped_evidence.log" />
+
+- Worked across backend, automation, and cloud-platform software engineering contexts.
+- Built and validated REST APIs, service workflows, CI/CD-integrated checks, and database-backed systems.
+- Worked with recovery-oriented flows: health checks, failover thinking, alerts, and operational readiness.
+- Collaborated across software engineering, DevOps, and product boundaries while keeping implementation details appropriately scoped.
+
+**Battle record** · [Keyset pagination in SelfGraph](https://github.com/hydra-db/selfgraph/pull/1430) · [Task timeouts in Kestra](https://github.com/kestra-io/blueprints/pull/5145)
+
+## <img src="assets/labels/notes.svg" width="390" alt="rabbit_hole.log" />
+
+Writing notes on: idempotent APIs, Kafka delivery semantics, Redis rate limiting, database indexing, Kubernetes probes, distributed locks, retry/backoff strategies, DNS, networking, API reliability, LLD, and system design.
+
+```text
+currently poking at:
+  outbox pattern, backpressure,
+  dead-letter queues, cache stampede control,
+  trace IDs
+```
+
+## <img src="assets/labels/music.svg" width="390" alt="now_playing" />
+
+[![spotify-github-profile](https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&cover_image=true&theme=spotify-embed&show_offline=false&background_color=121212&interchange=true&profanity=true&hide_remaster=true&mode=dark&bar_color=53b14f&bar_color_cover=true)](https://github.com/kittinan/spotify-github-profile)
+
+## <img src="assets/labels/trainer.svg" width="390" alt="trainer_card" />
+
+<img src="https://raw.githubusercontent.com/Vedant817/Vedant817/output/trainer.svg" alt="Vedant’s trainer card with commits, pull requests, issues, repositories contributed to and stars" width="620" />
+
+## <img src="assets/labels/stream.svg" width="390" alt="commit_stream" />
 
 <picture>
   <source media="(max-width: 650px)" srcset="https://raw.githubusercontent.com/Vedant817/Vedant817/output/compact.svg">
-  <img src="https://raw.githubusercontent.com/Vedant817/Vedant817/output/report.svg" width="100%" alt="GitHub XP, level, public merged pull requests and eight weekly totals, oldest first. Text version linked below.">
+  <img src="https://raw.githubusercontent.com/Vedant817/Vedant817/output/report.svg" width="100%" alt="GitHub XP, level, public merged pull requests and eight weekly totals, oldest first.">
 </picture>
 
-One GitHub contribution earns **1 XP**. Every **250 XP** unlocks a level. The last bar includes today so far in UTC. [Read the numbers and latest project push](https://vedant817.github.io/Vedant817/#record).
+One GitHub contribution earns **1 XP**. Every **250 XP** unlocks a level. The last bar includes today so far in UTC.
 
-<details>
-<summary><strong>Trainer’s handbook</strong> · How the valley works</summary>
+## <img src="assets/labels/contact.svg" width="390" alt="handshake" />
 
-The valley follows Indian time. The season changes the landscape, a new companion visits each day, and a busy week adds freight to the train. Your stamps stay in your browser.
+[![Portfolio](https://img.shields.io/badge/Portfolio-vedantmahajan.vercel.app-0b1220?style=flat&logo=vercel&logoColor=white)](https://vedantmahajan.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Vedant%20Mahajan-0a66c2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vedant-mahajan-051b66170/)
+[![Email](https://img.shields.io/badge/Email-vedantmahajan271%40gmail.com-1f6feb?style=flat&logo=gmail&logoColor=white)](mailto:vedantmahajan271@gmail.com)
 
-I draw the [terrain](tools/paint.py) and [characters](tools/actors.py) with Python. [GitHub Actions](https://github.com/Vedant817/Vedant817/actions/workflows/contribution-graph.yml) refreshes the images and [playable route](site/game.js) from the same [activity snapshot](https://vedant817.github.io/Vedant817/activity.json). If a fetch fails, the previous snapshot stays up.
+```text
+reliability = good defaults
+            + observability
+            + graceful failure
+```
 
-</details>
+---
 
-## Post office
+[▶ Play Route 817](https://vedant817.github.io/Vedant817/) · [Open quest](https://vedant817.github.io/Vedant817/#quest) · [Recent merges](https://vedant817.github.io/Vedant817/#record)
 
-Send me a reproducible bug, a strange queue story, or a project you’re building.
-
-[Email](mailto:vedantmahajan271@gmail.com) · [LinkedIn](https://www.linkedin.com/in/vedant-mahajan-051b66170/) · [Personal site](https://vedantmahajan.vercel.app/) · [LeetCode](https://leetcode.com/u/Vedant817/)
+<sub>Fan-made Pokémon theme · [Sprites](https://github.com/PokeAPI/sprites) · Press Start 2P and VT323 · GitHub stats generated in-house</sub>
