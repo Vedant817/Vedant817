@@ -123,7 +123,7 @@ The write succeeded. The client timed out. **Is it safe to retry?**
 
 <p align="center">
   <br/>
-  <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;redirect=true"><img src="assets/labels/radio.svg" align="middle" width="390" alt="Pokégear Radio · FM 817" /><br/><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;cover_image=false&amp;theme=natemoo-re&amp;bar_color=69e7c6&amp;bar_color_cover=false&amp;show_offline=false&amp;interchange=false&amp;profanity=true&amp;hide_remaster=true" align="middle" width="390" alt="Open the current track in Spotify" /></a>
+  <a href="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;redirect=true"><img src="assets/labels/radio.svg" align="middle" width="390" alt="Pokégear Radio · FM 817" /><br/><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=gepo4g5swosa0n0e2qwsvugt0&amp;cover_image=true&amp;theme=natemoo-re&amp;bar_color=69e7c6&amp;bar_color_cover=false&amp;show_offline=false&amp;interchange=false&amp;profanity=true&amp;hide_remaster=true" align="middle" width="390" alt="Open the current track in Spotify" /></a>
 </p>
 
 <p align="center">
