@@ -18,7 +18,7 @@ with boring reliability, observable failure modes, and architecture another engi
 
 <img src="bunny_cropped.png" alt="Pixel art bunny mascot" width="150" />
 
-<img src="assets/sprites/1.gif" alt="Animated Bulbasaur — data and Postgres" width="64" />&nbsp;<img src="assets/sprites/4.gif" alt="Animated Charmander — deploys and CI/CD" width="64" />&nbsp;<img src="assets/sprites/7.gif" alt="Animated Squirtle — queues and Kafka" width="64" /> <img src="assets/sprites/25.gif" alt="Animated Pikachu — caches and Redis" width="64" />&nbsp;<img src="assets/sprites/94.gif" alt="Animated Gengar — observability, logs and traces" width="64" />&nbsp;<img src="assets/sprites/133.gif" alt="Animated Eevee — AI agents, evolves to any workflow" width="64" />
+<img src="assets/sprites/1.gif" alt="Animated Bulbasaur — data and Postgres" width="14%" /> <img src="assets/sprites/4.gif" alt="Animated Charmander — deploys and CI/CD" width="14%" /> <img src="assets/sprites/7.gif" alt="Animated Squirtle — queues and Kafka" width="14%" /> <img src="assets/sprites/25.gif" alt="Animated Pikachu — caches and Redis" width="14%" /> <img src="assets/sprites/94.gif" alt="Animated Gengar — observability, logs and traces" width="14%" /> <img src="assets/sprites/133.gif" alt="Animated Eevee — AI agents, evolves to any workflow" width="14%" />
 
 <sub>Bulbasaur · data　 Charmander · deploys　 Squirtle · queues<br/>Pikachu · cache　 Gengar · traces　 Eevee · agents</sub>
 
